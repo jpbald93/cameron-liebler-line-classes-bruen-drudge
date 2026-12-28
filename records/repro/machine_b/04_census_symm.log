@@ -1,0 +1,52 @@
+q=3 |H|=5 N=8: 22 line patterns, x = multiple of 5  (setup 0s)  [k_0 = max]
+   x=5: OPTIMAL, 5 solutions (1s)
+      3 with (n: number of orbits) = {2: 2, 6: 3, 10: 3}
+      2 with (n: number of orbits) = {3: 3, 7: 3, 11: 2}
+q=5 |H|=13 N=12: 50 line patterns, x = multiple of 13  (setup 0s)  [k_0 = max]
+   x=13: OPTIMAL, 7 solutions (2s)
+      5 with (n: number of orbits) = {3: 2, 15: 5, 21: 5}
+      2 with (n: number of orbits) = {10: 5, 16: 5, 28: 2}
+q=7 |H|=25 N=16: 90 line patterns, x = multiple of 25  (setup 0s)  [k_0 = max]
+   x=25: OPTIMAL, 9 solutions (2s)
+      7 with (n: number of orbits) = {4: 2, 28: 7, 36: 7}
+      2 with (n: number of orbits) = {21: 7, 29: 7, 53: 2}
+q=9 |H|=41 N=20: 142 line patterns, x = multiple of 41  (setup 0s)  [k_0 = max]
+   x=41: OPTIMAL, 11 solutions (2s)
+      9 with (n: number of orbits) = {5: 2, 45: 9, 55: 9}
+      2 with (n: number of orbits) = {36: 9, 46: 9, 86: 2}
+q=11 |H|=61 N=24: 206 line patterns, x = multiple of 61  (setup 0s)  [k_0 = max]
+   x=61: OPTIMAL, 13 solutions (4s)
+      11 with (n: number of orbits) = {6: 2, 66: 11, 78: 11}
+      2 with (n: number of orbits) = {55: 11, 67: 11, 127: 2}
+q=13 |H|=85 N=28: 282 line patterns, x = multiple of 85  (setup 0s)  [k_0 = max]
+   x=85: OPTIMAL, 15 solutions (6s)
+      13 with (n: number of orbits) = {7: 2, 91: 13, 105: 13}
+      2 with (n: number of orbits) = {78: 13, 92: 13, 176: 2}
+q=17 |H|=145 N=36: 470 line patterns, x = multiple of 145  (setup 0s)  [k_0 = max]
+   x=145: OPTIMAL, 19 solutions (23s)
+      17 with (n: number of orbits) = {9: 2, 153: 17, 171: 17}
+      2 with (n: number of orbits) = {136: 17, 154: 17, 298: 2}
+q=19 |H|=181 N=40: 582 line patterns, x = multiple of 181  (setup 0s)  [k_0 = max]
+   x=181: OPTIMAL, 21 solutions (31s)
+      19 with (n: number of orbits) = {10: 2, 190: 19, 210: 19}
+      2 with (n: number of orbits) = {171: 19, 191: 19, 371: 2}
+q=23 |H|=265 N=48: 842 line patterns, x = multiple of 265  (setup 0s)  [k_0 = max]
+   x=265: OPTIMAL, 25 solutions (103s)
+      23 with (n: number of orbits) = {12: 2, 276: 23, 300: 23}
+      2 with (n: number of orbits) = {253: 23, 277: 23, 541: 2}
+q=25 |H|=313 N=52: 990 line patterns, x = multiple of 313  (setup 0s)  [k_0 = max]
+   x=313: OPTIMAL, 27 solutions (184s)
+      25 with (n: number of orbits) = {13: 2, 325: 25, 351: 25}
+      2 with (n: number of orbits) = {300: 25, 326: 25, 638: 2}
+q=27 |H|=365 N=56: 1150 line patterns, x = multiple of 365  (setup 0s)  [k_0 = max]
+   x=365: OPTIMAL, 29 solutions (322s)
+      27 with (n: number of orbits) = {14: 2, 378: 27, 406: 27}
+      2 with (n: number of orbits) = {351: 27, 379: 27, 743: 2}
+q=29 |H|=421 N=60: 1322 line patterns, x = multiple of 421  (setup 0s)  [k_0 = max]
+   x=421: OPTIMAL, 31 solutions (324s)
+      29 with (n: number of orbits) = {15: 2, 435: 29, 465: 29}
+      2 with (n: number of orbits) = {406: 29, 436: 29, 856: 2}
+q=31 |H|=481 N=64: 1506 line patterns, x = multiple of 481  (setup 1s)  [k_0 = max]
+   x=481: OPTIMAL, 33 solutions (513s)
+      31 with (n: number of orbits) = {16: 2, 496: 31, 528: 31}
+      2 with (n: number of orbits) = {465: 31, 497: 31, 977: 2}

@@ -1,0 +1,8 @@
+q=7 |H|=5 N=80: 570 line patterns, x = multiple of 5  (setup 0s)  [k_0 = max]
+   x=5: INFEASIBLE, 0 solutions (0s)
+   x=10: INFEASIBLE, 0 solutions (10s)
+   x=15: excluded by the modular equality
+   x=20: excluded by the modular equality
+q=8 |H|=13 N=45: 365 line patterns, x = multiple of 13  (setup 0s)  [k_0 = max]
+   x=13: INFEASIBLE, 0 solutions (1s)
+   x=26: excluded by the modular equality

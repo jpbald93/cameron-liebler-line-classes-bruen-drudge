@@ -1,0 +1,4 @@
+q=29 |H|=421 N=60: 1322 line patterns, x = multiple of 421  (setup 0s)  [k_0 = max]
+   x=421: OPTIMAL, 31 solutions (324s)
+      29 with (n: number of orbits) = {15: 2, 435: 29, 465: 29}
+      2 with (n: number of orbits) = {406: 29, 436: 29, 856: 2}

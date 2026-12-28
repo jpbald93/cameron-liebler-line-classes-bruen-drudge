@@ -1,0 +1,20 @@
+q=3 |H|=5 N=8: 22 line patterns, x = multiple of 5  (setup 0s)  [no modular filter]
+   x=5: OPTIMAL, 16 solutions (2s)
+      8 with (n: number of orbits) = {2: 2, 6: 3, 10: 3}
+      8 with (n: number of orbits) = {3: 3, 7: 3, 11: 2}
+q=5 |H|=13 N=12: 50 line patterns, x = multiple of 13  (setup 0s)  [no modular filter]
+   x=13: OPTIMAL, 24 solutions (0s)
+      12 with (n: number of orbits) = {3: 2, 15: 5, 21: 5}
+      12 with (n: number of orbits) = {10: 5, 16: 5, 28: 2}
+q=7 |H|=25 N=16: 90 line patterns, x = multiple of 25  (setup 0s)  [no modular filter]
+   x=25: OPTIMAL, 32 solutions (6s)
+      16 with (n: number of orbits) = {4: 2, 28: 7, 36: 7}
+      16 with (n: number of orbits) = {21: 7, 29: 7, 53: 2}
+q=9 |H|=41 N=20: 142 line patterns, x = multiple of 41  (setup 0s)  [no modular filter]
+   x=41: OPTIMAL, 40 solutions (9s)
+      20 with (n: number of orbits) = {5: 2, 45: 9, 55: 9}
+      20 with (n: number of orbits) = {36: 9, 46: 9, 86: 2}
+q=11 |H|=61 N=24: 206 line patterns, x = multiple of 61  (setup 0s)  [no modular filter]
+   x=61: OPTIMAL, 48 solutions (17s)
+      24 with (n: number of orbits) = {6: 2, 66: 11, 78: 11}
+      24 with (n: number of orbits) = {55: 11, 67: 11, 127: 2}

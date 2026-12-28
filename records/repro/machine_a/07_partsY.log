@@ -1,0 +1,10 @@
+q=3 part Y: patterns {'T': 16, 'Y': 6}, used 6; OPTIMAL; 20 solutions with k_0 = max; 2 value distributions (1s)
+      12 x {2: 2, 6: 3, 10: 3}
+      8 x {3: 3, 7: 3, 11: 2}
+q=5 part Y: patterns {'T': 36, 'Y': 14}, used 14; OPTIMAL; 12579 solutions with k_0 = max; 54 value distributions (15s)
+      10 x {0: 1, 6: 1, 18: 10}
+      160 x {0: 1, 6: 1, 12: 5, 24: 5}
+      320 x {0: 1, 6: 1, 12: 4, 18: 2, 24: 4}
+      160 x {0: 1, 6: 6, 30: 5}
+      640 x {0: 1, 6: 5, 12: 1, 24: 1, 30: 4}
+      240 x {0: 1, 6: 1, 12: 3, 18: 4, 24: 3}

@@ -1,0 +1,4 @@
+q=9 |H|=41 N=20: 142 line patterns, x = multiple of 41  (setup 0s)
+   x=41: OPTIMAL, 40 solutions (5s)
+      20 with (n: number of orbits) = {5: 2, 45: 9, 55: 9}
+      20 with (n: number of orbits) = {36: 9, 46: 9, 86: 2}

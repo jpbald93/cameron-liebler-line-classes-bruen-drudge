@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you cite this deposit, please cite the paper."
+title: "A characterisation of the Bruen–Drudge Cameron–Liebler line classes by a cyclic group of order (q²+1)/2, with a Lean 4 core"
+authors:
+  - family-names: Bald
+    given-names: Josh
+    orcid: "https://orcid.org/0009-0002-1317-6489"
+date-released: 2026-12-28
+version: "1.0.0"
+repository-code: "https://github.com/jpbald93/cameron-liebler-line-classes-bruen-drudge"
+license: CC-BY-4.0
+type: article
+abstract: >-
+  Let q be odd. We prove that a Cameron–Liebler line class of PG(3,q) with
+  parameter 0 < x < q^2+1 that is stabilised by a cyclic group of projectivities
+  of order (q^2+1)/2 is a Bruen–Drudge class or the complement of one. Such a
+  group lies in a Singer cycle S, and by earlier results on collineations of
+  Cameron–Liebler line classes it is the largest subgroup of S that can
+  stabilise a class with 0 < x < q^2+1; in particular the group of order q^2+1
+  stabilises none, for every q. The proof works in the plane F_{q^2} over F_q:
+  the point orbits of the group correspond to the 2(q+1) half-lines of this
+  plane, the tangent lines of the q+1 invariant elliptic quadrics at the points
+  of two spread lines give linear equations which single out one quadric Q and
+  show that the class contains the tangent lines of Q as a Bruen–Drudge class
+  does, and the lines tangent to none of the quadrics determine the rest, by a
+  parity argument and Weil's bound for character sums. The result was confirmed
+  by an exhaustive computer enumeration for q <= 31 (uncertified CP-SAT; by
+  counting normalised invariant solutions and comparing their point-count
+  distributions with the known examples). No new class is found. A Lean 4
+  formalisation proves Theorem 1.4 and the classification part of Theorem 1.1
+  for C_0 (from Weil's bound as an explicit hypothesis), together with the C_0
+  consequence of Theorem 1.2; the items not formalised are listed in the
+  verification section.

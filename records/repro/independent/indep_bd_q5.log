@@ -1,0 +1,9 @@
+q=5 (p=5 k=1) field poly (deg 4, last irreducible): lower=[4, 4, 4, 4], generator 9
+  points M=156, lines=806, C0 orbits: 12 point orbits, 62 line orbits; line-orbit types: {'T': 36, 'Y': 26}; distinct patterns: 50 {'T': 36, 'Y': 14}
+  rank(A)=12 (expected 12), dim ker(A)=50
+  0/1 solutions found: 26
+   count 1: x=0, n_P distribution {0: 12}
+   count 12: x=13, n_P distribution {3: 2, 15: 5, 21: 5}
+   count 12: x=13, n_P distribution {10: 5, 16: 5, 28: 2}
+   count 1: x=26, n_P distribution {31: 12}
+   parameters: {'0': 1, '13': 24, '26': 1}

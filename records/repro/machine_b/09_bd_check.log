@@ -1,0 +1,5 @@
+q=3: 16 classes; (a),(b),(c),(d) hold for all of them: PASS;  {'w = q delta_o': 8, 'w = 2q/(q+1) - q delta_o': 8}
+q=5: 24 classes; (a),(b),(c),(d) hold for all of them: PASS;  {'w = q delta_o': 12, 'w = 2q/(q+1) - q delta_o': 12}
+q=7: 32 classes; (a),(b),(c),(d) hold for all of them: PASS;  {'w = q delta_o': 16, 'w = 2q/(q+1) - q delta_o': 16}
+q=9: 40 classes; (a),(b),(c),(d) hold for all of them: PASS;  {'w = q delta_o': 20, 'w = 2q/(q+1) - q delta_o': 20}
+q=11: 48 classes; (a),(b),(c),(d) hold for all of them: PASS;  {'w = q delta_o': 24, 'w = 2q/(q+1) - q delta_o': 24}

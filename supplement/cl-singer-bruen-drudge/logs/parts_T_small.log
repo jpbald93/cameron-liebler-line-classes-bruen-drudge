@@ -1,0 +1,12 @@
+q=3 part T: patterns {'T': 16, 'Y': 6}, used 16; OPTIMAL; 5 solutions with k_0 = max; 2 value distributions (0s)
+      3 x {2: 2, 6: 3, 10: 3}
+      2 x {3: 3, 7: 3, 11: 2}
+q=5 part T: patterns {'T': 36, 'Y': 14}, used 36; OPTIMAL; 7 solutions with k_0 = max; 2 value distributions (0s)
+      5 x {3: 2, 15: 5, 21: 5}
+      2 x {10: 5, 16: 5, 28: 2}
+q=7 part T: patterns {'T': 64, 'Y': 26}, used 64; OPTIMAL; 9 solutions with k_0 = max; 2 value distributions (0s)
+      7 x {4: 2, 28: 7, 36: 7}
+      2 x {21: 7, 29: 7, 53: 2}
+q=9 part T: patterns {'T': 100, 'Y': 42}, used 100; OPTIMAL; 11 solutions with k_0 = max; 2 value distributions (1s)
+      9 x {5: 2, 45: 9, 55: 9}
+      2 x {36: 9, 46: 9, 86: 2}

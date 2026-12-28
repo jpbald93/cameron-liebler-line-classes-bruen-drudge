@@ -1,0 +1,9 @@
+q=7 (p=7 k=1) field poly (deg 4, last irreducible): lower=[6, 6, 6, 4], generator 14
+  points M=400, lines=2850, C0 orbits: 16 point orbits, 114 line orbits; line-orbit types: {'T': 64, 'Y': 50}; distinct patterns: 90 {'T': 64, 'Y': 26}
+  rank(A)=16 (expected 16), dim ker(A)=98
+  0/1 solutions found: 34
+   count 1: x=0, n_P distribution {0: 16}
+   count 16: x=25, n_P distribution {4: 2, 28: 7, 36: 7}
+   count 16: x=25, n_P distribution {21: 7, 29: 7, 53: 2}
+   count 1: x=50, n_P distribution {57: 16}
+   parameters: {'0': 1, '25': 32, '50': 1}

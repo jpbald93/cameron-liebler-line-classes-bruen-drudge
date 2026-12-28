@@ -1,0 +1,9 @@
+q=19 |H|=181 N=40: 582 line patterns, x = multiple of 181  (setup 0s)  [k_0 = max]
+   x=181: OPTIMAL, 21 solutions (36s)
+      19 with (n: number of orbits) = {10: 2, 190: 19, 210: 19}
+      2 with (n: number of orbits) = {171: 19, 191: 19, 371: 2}
+q=23 |H|=265 N=48: 842 line patterns, x = multiple of 265  (setup 0s)  [k_0 = max]
+   x=265: OPTIMAL, 25 solutions (141s)
+      23 with (n: number of orbits) = {12: 2, 276: 23, 300: 23}
+      2 with (n: number of orbits) = {253: 23, 277: 23, 541: 2}
+LIST DONE

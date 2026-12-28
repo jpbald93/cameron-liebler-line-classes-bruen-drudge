@@ -1,0 +1,17 @@
+== control 1: tamper a found solution (q=3, 5)
+  q=3: 16 solutions; check_class accepts a valid solution (its positive base-line count is 16; the class has x(q^2+q+1) = 65 lines), tampered vector rejected: True
+  q=5: 24 solutions; check_class accepts a valid solution (its positive base-line count is 36; the class has x(q^2+q+1) = 403 lines), tampered vector rejected: True
+== control 2: exclusion encoding (q=7, order 5, x=25, rho=5)
+  16 unnormalised rho=5 classes; normalised (k0 = max) indices: [6, 8]
+  witness class (normalised index 6) satisfies the excl model with it excluded from the list: True (570 line rows, total, symmetry, differs from the other 15)
+  CP-SAT model with the witness dropped from the exclusion list: UNKNOWN in 30 s (search not exhausted; feasibility verified algebraically above)
+  shipped excl.py droplast (drops known[-1], a non-normalised vector): q=7 |H|=5 N=80 x=25 rho=5: 570 line patterns, 15 C0-invariant classes excluded: UNKNOWN (45s, 1 worker(s))
+  droplast control: witness model feasible (algebraic check: True); the shipped droplast drops a non-normalised vector whose normalised rotation is still excluded, so it cannot free a solution
+== control 3: redundant quadratic identity (quad) vs plain (q=3,5,7)
+  q=3: plain x=5: OPTIMAL, 5 solutions | quad x=5: OPTIMAL, 5 solutions
+    counts equal: 5
+  q=5: plain x=13: OPTIMAL, 7 solutions | quad x=13: OPTIMAL, 7 solutions
+    counts equal: 7
+  q=7: plain x=25: OPTIMAL, 9 solutions | quad x=25: OPTIMAL, 9 solutions
+    counts equal: 9
+NEGCTL_END

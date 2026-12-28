@@ -1,0 +1,4 @@
+q=13 |H|=85 N=28: 282 line patterns, x = multiple of 85  (setup 0s)
+   x=85: OPTIMAL, 56 solutions (27s)
+      28 with (n: number of orbits) = {7: 2, 91: 13, 105: 13}
+      28 with (n: number of orbits) = {78: 13, 92: 13, 176: 2}

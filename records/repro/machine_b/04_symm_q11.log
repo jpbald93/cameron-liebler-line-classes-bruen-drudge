@@ -1,0 +1,4 @@
+q=11 |H|=61 N=24: 206 line patterns, x = multiple of 61  (setup 0s)  [k_0 = max]
+   x=61: OPTIMAL, 13 solutions (4s)
+      11 with (n: number of orbits) = {6: 2, 66: 11, 78: 11}
+      2 with (n: number of orbits) = {55: 11, 67: 11, 127: 2}

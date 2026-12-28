@@ -1,0 +1,1140 @@
+@BD.sum_eta_affine : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 → ∀ (α β : F), β ≠ 0 → ∑ μ, (quadraticChar F) (α + μ * β) = 0
+@BD.sum_eta_mul_affine : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 → ∀ (α β : F), α ≠ 0 → ∑ μ, (quadraticChar F) μ * (quadraticChar F) (α + μ * β) = -(quadraticChar F) β
+@BD.sum_eta_sq_sub : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 → ∀ (D : F), D ≠ 0 → ∑ y, (quadraticChar F) (y ^ 2 - D) = -1
+@BD.sum_eta_binary : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 →
+    ∀ (a b c : F), b ^ 2 - 4 * a * c ≠ 0 → ∑ x, ∑ y, (quadraticChar F) (a * x ^ 2 + b * x * y + c * y ^ 2) = 0
+@BD.sum_eta_quadratic : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 →
+    ∀ (A B C : F), A ≠ 0 → B ^ 2 - 4 * A * C ≠ 0 → ∑ μ, (quadraticChar F) (A * μ ^ 2 + B * μ + C) = -(quadraticChar F) A
+@BD.card_binary_zeros : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 →
+    ∀ (a b c : F),
+      a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0 →
+        ↑{p | a * p.1 ^ 2 + b * p.1 * p.2 + c * p.2 ^ 2 = 0}.card =
+          1 + (↑(Fintype.card F) - 1) * (1 + (quadraticChar F) (b ^ 2 - 4 * a * c))
+@BD.card_ptsOn_line : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] (W : Submodule F V),
+  Module.finrank F ↥W = 2 → (BD.ptsOn W).card = Fintype.card F + 1
+@BD.line_types : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 →
+    ∀ (W : Submodule F V),
+      Module.finrank F ↥W = 2 →
+        (∃ v ∈ W, Φ v ≠ 0) →
+          (BD.singOn Φ W).card = 2 ∧ BD.etaSum Φ W = 0 ∨
+            (BD.singOn Φ W).card = 0 ∧ BD.etaSum Φ W = 0 ∨
+              (BD.singOn Φ W).card = 1 ∧
+                ∃ θ, (θ = 1 ∨ θ = -1) ∧ ∀ P ∈ BD.ptsOn W, Φ P.rep ≠ 0 → (quadraticChar F) (Φ P.rep) = θ
+@BD.refl_isometry : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V) (v : V) (hv : Φ v ≠ 0),
+  BD.IsIsometry Φ (BD.refl Φ v hv)
+@BD.exists_isometry_singular : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V) (p r : V),
+  Φ p = 0 → Φ r = 0 → QuadraticMap.polar (⇑Φ) p r ≠ 0 → ∃ g, BD.IsIsometry Φ g ∧ g p = r
+@BD.exists_isometry_of_eq : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 → ∀ (v w : V), Φ v = Φ w → Φ v ≠ 0 → ∃ g, BD.IsIsometry Φ g ∧ g v = w
+@BD.polar_ne_zero_of_noLine : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V),
+  BD.NoLine Φ →
+    ∀ (P R : Projectivization F V), P ≠ R → Φ P.rep = 0 → Φ R.rep = 0 → QuadraticMap.polar (⇑Φ) P.rep R.rep ≠ 0
+@BD.isometry_orbits : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 →
+    BD.NoLine Φ →
+      ∀ (P R : Projectivization F V),
+        (∃ g, BD.IsIsometry Φ g ∧ BD.pmap g P = R) ↔
+          Φ P.rep = 0 ∧ Φ R.rep = 0 ∨
+            Φ P.rep ≠ 0 ∧ Φ R.rep ≠ 0 ∧ (quadraticChar F) (Φ P.rep) = (quadraticChar F) (Φ R.rep)
+@BD.tangentCount_const : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 →
+    BD.NoLine Φ →
+      ∀ (ε : ℤ) (P R : Projectivization F V), Φ P.rep = 0 → Φ R.rep = 0 → BD.tangentCount Φ ε P = BD.tangentCount Φ ε R
+@BD.isCLClass_compl : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] {L : Set (Submodule F V)},
+  BD.IsCLClass L → BD.IsCLClass Lᶜ
+@BD.bd_isCLClass : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 → BD.NoLine Φ → ∀ (ε : ℤ), ε = 1 ∨ ε = -1 → BD.IsCLClass (BD.bdSet Φ ε)
+@BD.bd_compl_isCLClass : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] (Φ : QuadraticForm F V),
+  ringChar F ≠ 2 → BD.NoLine Φ → ∀ (ε : ℤ), ε = 1 ∨ ε = -1 → BD.IsCLClass (BD.bdComplSet Φ ε)
+@BD.bdSet_map_iff : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] {Φ : QuadraticForm F V} {g : V ≃ₗ[F] V},
+  BD.IsSqSimilitude g → ∀ (ε : ℤ) (W : Submodule F V), Submodule.map (↑g) W ∈ BD.bdSet Φ ε ↔ W ∈ BD.bdSet Φ ε
+@BD.radon_identity : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] (f : F × F → ℚ) (v : F × F),
+  ∑ d, ∑ t, f (v + t • d.rep) = ↑(Fintype.card F) * f v + ∑ w, f w
+@BD.radon_inversion : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] (f : F × F → ℚ),
+  (∀ (v d : F × F), d ≠ 0 → ∑ t, f (v + t • d) = 0) → ∀ (v : F × F), f v = 0
+@BD.weights_unique : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V],
+  Fintype.card F + 1 < Fintype.card (Projectivization F V) →
+    ∀ (d : Projectivization F V → ℚ),
+      (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, d P = 0) → d = 0
+@BD.clWeight_invariant : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V],
+  Fintype.card F + 1 < Fintype.card (Projectivization F V) →
+    ∀ (L : Set (Submodule F V)) (c : Projectivization F V → ℚ),
+      (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ L then 1 else 0) →
+        ∀ (g : V ≃ₗ[F] V),
+          (∀ (W : Submodule F V), Submodule.map (↑g) W ∈ L ↔ W ∈ L) →
+            ∀ (P : Projectivization F V), c (BD.pmap g P) = c P
+@BD.weight_formula : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V],
+  Module.finrank F V = 4 →
+    ∀ (L : Set (Submodule F V)) (c : Projectivization F V → ℚ),
+      (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ L then 1 else 0) →
+        ∀ (P : Projectivization F V),
+          ↑{x ∈ BD.linesThroughIn ⊤ P | x ∈ L}.card = (↑(Fintype.card F) ^ 2 + ↑(Fintype.card F)) * c P + ∑ Q, c Q
+@BD.lines_in_plane : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V] (L : Set (Submodule F V))
+  (c : Projectivization F V → ℚ),
+  (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ L then 1 else 0) →
+    ∀ (π : Submodule F V),
+      Module.finrank F ↥π = 3 → ↑{x ∈ BD.linesIn π | x ∈ L}.card = (↑(Fintype.card F) + 1) * ∑ Q ∈ BD.ptsOn π, c Q
+@BD.penttila : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V],
+  Module.finrank F V = 4 →
+    ∀ (L : Set (Submodule F V)) (c : Projectivization F V → ℚ),
+      (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ L then 1 else 0) →
+        ∀ (π : Submodule F V),
+          Module.finrank F ↥π = 3 →
+            ∀ P ∈ BD.ptsOn π,
+              ↑{x ∈ BD.linesThroughIn ⊤ P | x ∈ L}.card + ↑{x ∈ BD.linesIn π | x ∈ L}.card =
+                ∑ Q, c Q + (↑(Fintype.card F) + 1) * ↑{x ∈ BD.linesThroughIn π P | x ∈ L}.card
+@BD.residue_congr : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {V : Type u_2}
+  [inst_3 : AddCommGroup V] [inst_4 : Module F V] [inst_5 : Fintype V],
+  Module.finrank F V = 4 →
+    ∀ (L : Set (Submodule F V)) (c : Projectivization F V → ℚ),
+      (∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ L then 1 else 0) →
+        ∀ (P P' : Projectivization F V),
+          ↑{x ∈ BD.linesThroughIn ⊤ P | x ∈ L}.card ≡ ↑{x ∈ BD.linesThroughIn ⊤ P' | x ∈ L}.card [ZMOD
+            ↑(Fintype.card F) + 1]
+@BD.FieldModel.phiA_noLine : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L), ¬IsSquare e → ∀ (a : L →ₗ[F] F), a ≠ 0 → BD.NoLine (BD.FieldModel.phiA e a)
+@BD.FieldModel.card_quadric : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (a : L →ₗ[F] F), a ≠ 0 → ↑{P | (BD.FieldModel.phiA e a) P.rep = 0}.card = ↑(Fintype.card F) ^ 2 + 1
+@BD.FieldModel.sum_eta_phiA : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L), ¬IsSquare e → ∀ (a : L →ₗ[F] F), a ≠ 0 → ∑ P, (quadraticChar F) ((BD.FieldModel.phiA e a) P.rep) = 0
+@BD.FieldModel.bdWeight_total : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (a : L →ₗ[F] F),
+            a ≠ 0 → ∀ (ε : ℤ), ∑ P, BD.bdWeight (BD.FieldModel.phiA e a) ε P = (↑(Fintype.card F) ^ 2 + 1) / 2
+@BD.FieldModel.bd_classes_C0 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (a : L →ₗ[F] F),
+            a ≠ 0 →
+              ∀ (ε : ℤ),
+                ε = 1 ∨ ε = -1 →
+                  BD.IsCLClass (BD.bdSet (BD.FieldModel.phiA e a) ε) ∧
+                    BD.IsCLClass (BD.bdComplSet (BD.FieldModel.phiA e a) ε) ∧
+                      ∀ (b : L × L) (μ : F) (hμ : μ ≠ 0) (hb : BD.FieldModel.nu e b = (algebraMap F L) (μ ^ 2))
+                        (W : Submodule F (L × L)),
+                        (Submodule.map (↑(BD.FieldModel.mulKEquiv e b ⋯)) W ∈ BD.bdSet (BD.FieldModel.phiA e a) ε ↔
+                            W ∈ BD.bdSet (BD.FieldModel.phiA e a) ε) ∧
+                          (Submodule.map (↑(BD.FieldModel.mulKEquiv e b ⋯)) W ∈
+                              BD.bdComplSet (BD.FieldModel.phiA e a) ε ↔
+                            W ∈ BD.bdComplSet (BD.FieldModel.phiA e a) ε)
+@BD.FieldModel.C0_orbit_iff : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L] (e : L),
+  ¬IsSquare e →
+    ∀ (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0),
+      BD.FieldModel.SameOrbit e {s | ∃ μ, μ ≠ 0 ∧ s = μ ^ 2} v w hv hw ↔
+        ∃ c, c ≠ 0 ∧ BD.FieldModel.nu e w = (algebraMap F L) (c ^ 2) * BD.FieldModel.nu e v
+@BD.FieldModel.C_orbit_iff : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L] (e : L),
+  ¬IsSquare e →
+    ∀ (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0),
+      BD.FieldModel.SameOrbit e {s | s ≠ 0} v w hv hw ↔
+        ∃ c, c ≠ 0 ∧ BD.FieldModel.nu e w = (algebraMap F L) c * BD.FieldModel.nu e v
+@BD.FieldModel.weight_const_on_rays : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (e : L),
+      ¬IsSquare e →
+        ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+          (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+            BD.FieldModel.C0Invariant e Lset →
+              ∀ (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0),
+                (∃ μ, μ ≠ 0 ∧ BD.FieldModel.nu e w = (algebraMap F L) (μ ^ 2) * BD.FieldModel.nu e v) →
+                  c (Projectivization.mk F v hv) = c (Projectivization.mk F w hw)
+@BD.FieldModel.equation4 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+  (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+    ∀ (l l' : L),
+      l ≠ 0 →
+        l' ≠ 0 →
+          BD.FieldModel.ptVal c (l, 0) + BD.FieldModel.ptVal c (0, l') +
+              ∑ lam ∈ Finset.univ.erase 0, BD.FieldModel.ptVal c (l, (algebraMap F L) lam * l') =
+            if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0
+@BD.FieldModel.equation4_symm : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (e : L),
+      ¬IsSquare e →
+        ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+          (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+            BD.FieldModel.C0Invariant e Lset →
+              ∀ (l l' : L),
+                l ≠ 0 →
+                  ∀ (lam : F),
+                    BD.FieldModel.ptVal c (l, (algebraMap F L) lam * l') =
+                      BD.FieldModel.ptVal c (l, (algebraMap F L) (-lam) * l')
+@BD.FieldModel.x_int : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+      (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+        ∃ X, ∑ P, c P = ↑X
+@BD.FieldModel.kdiff : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+      (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+        ∀ (P0 P : Projectivization F (L × L)),
+          ↑(Fintype.card F) * c P = ↑(Fintype.card F) * c P0 + ↑(BD.FieldModel.kD Lset P0 P)
+@BD.FieldModel.lemma51_i : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+      (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+        ∀ (e : L),
+          ¬IsSquare e →
+            BD.FieldModel.C0Invariant e Lset →
+              ringChar F ≠ 2 →
+                ∀ (P0 : Projectivization F (L × L)) (X : ℤ),
+                  ∑ P, c P = ↑X →
+                    ∀ (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0),
+                      ↑(if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) =
+                        ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) +
+                            ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) +
+                          ↑(↑(BD.FieldModel.nP Lset P0) - X)
+@BD.FieldModel.card_nonzero_squares : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 → 2 * {s | s ≠ 0 ∧ IsSquare s}.card = Fintype.card F - 1
+@BD.FieldModel.card_ray : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e → ∀ (v : L × L), v ≠ 0 → 2 * {P | BD.FieldModel.SameRay F e v P.rep}.card = Fintype.card F ^ 2 + 1
+@BD.FieldModel.axis_unique : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (R R' : Projectivization F (L × L)),
+            R ∈ BD.ptsOn BD.FieldModel.aLine ∪ BD.ptsOn BD.FieldModel.a'Line →
+              R' ∈ BD.ptsOn BD.FieldModel.aLine ∪ BD.ptsOn BD.FieldModel.a'Line →
+                BD.FieldModel.SameRay F e R.rep R'.rep → R = R'
+@BD.FieldModel.axis_exists : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (P : Projectivization F (L × L)),
+            ∃ R ∈ BD.ptsOn BD.FieldModel.aLine ∪ BD.ptsOn BD.FieldModel.a'Line, BD.FieldModel.SameRay F e R.rep P.rep
+@BD.FieldModel.x_eq_half_mul : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                2 * ∑ P, c P =
+                  (↑(Fintype.card F) ^ 2 + 1) *
+                    ((if BD.FieldModel.aLine ∈ Lset then 1 else 0) + if BD.FieldModel.a'Line ∈ Lset then 1 else 0)
+@BD.FieldModel.theorem12_C0 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∑ P, c P = 0 ∨ ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 ∨ ∑ P, c P = ↑(Fintype.card F) ^ 2 + 1
+@BD.FieldModel.no_line_of_x_zero : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 →
+    ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+      (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+        ∑ P, c P = 0 → ∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → W ∉ Lset
+@BD.FieldModel.theorem12_C0_half : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))) (c : Projectivization F (L × L) → ℚ),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                (∃ W, Module.finrank F ↥W = 2 ∧ W ∈ Lset) →
+                  (∃ W, Module.finrank F ↥W = 2 ∧ W ∉ Lset) → ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2
+@BD.FieldModel.sum_Cray : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                (↑(Fintype.card F) ^ 2 + 1) * ∑ y, BD.FieldModel.Cray c e y = (↑(Fintype.card F) - 1) * ∑ P, c P
+@BD.FieldModel.two_sum_Cray : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (s t : L),
+                      (∀ (α β : F), (algebraMap F L) α * s + (algebraMap F L) β * t = 0 → α = 0 ∧ β = 0) →
+                        2 * ∑ y, BD.FieldModel.Cray c e y =
+                          (↑(Fintype.card F) - 1) *
+                            (BD.FieldModel.Cray c e s + BD.FieldModel.Cray c e ((algebraMap F L) η0 * s) +
+                                  BD.FieldModel.Cray c e t +
+                                BD.FieldModel.Cray c e ((algebraMap F L) η0 * t) +
+                              ∑ μ ∈ Finset.univ.erase 0,
+                                (BD.FieldModel.Cray c e (s + (algebraMap F L) μ * t) +
+                                  BD.FieldModel.Cray c e ((algebraMap F L) η0 * (s + (algebraMap F L) μ * t))))
+@BD.FieldModel.four_lines : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                          ∀ (l l' : L),
+                            l ≠ 0 →
+                              l' ≠ 0 →
+                                ((((if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                        if Submodule.span F (Set.range ![(l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) +
+                                      if Submodule.span F (Set.range ![(a0 * l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                    if Submodule.span F (Set.range ![(a0 * l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) =
+                                  2
+@BD.FieldModel.lemma51_ii : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                          ∀ (l l' : L),
+                            l ≠ 0 →
+                              l' ≠ 0 →
+                                ((((if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                        if Submodule.span F (Set.range ![(l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) +
+                                      if Submodule.span F (Set.range ![(a0 * l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                    if Submodule.span F (Set.range ![(a0 * l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) =
+                                  2
+@BD.FieldModel.lemma51_iii : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0),
+                              ¬(↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) =
+                                    ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯)) ∧
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) =
+                                    ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯)))
+@BD.FieldModel.lemma52 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        a0 ≠ 0 →
+                          ∀ (l l' : L),
+                            l ≠ 0 →
+                              l' ≠ 0 →
+                                2 * ∑ μ, BD.FieldModel.Cray c e (-e * l' ^ 2 + (algebraMap F L) μ * l ^ 2) +
+                                    (BD.FieldModel.Cray c e (l ^ 2) +
+                                      BD.FieldModel.Cray c e ((algebraMap F L) η0 * l ^ 2)) =
+                                  (if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                    if Submodule.span F (Set.range ![(a0 * l, 0), (0, l')]) ∈ Lset then 1 else 0
+@BD.FieldModel.lemma52_second : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        a0 ≠ 0 →
+                          ∀ (l l' : L),
+                            l ≠ 0 →
+                              l' ≠ 0 →
+                                2 * ∑ μ, BD.FieldModel.Cray c e (l ^ 2 + (algebraMap F L) μ * (-e * l' ^ 2)) +
+                                    (BD.FieldModel.Cray c e (-e * l' ^ 2) +
+                                      BD.FieldModel.Cray c e ((algebraMap F L) η0 * (-e * l' ^ 2))) =
+                                  (if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+                                    if Submodule.span F (Set.range ![(l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0
+@BD.FieldModel.affine_sum_depends : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (a : L →ₗ[F] F),
+                  a ≠ 0 →
+                    ∀ (z : L),
+                      z ≠ 0 →
+                        a z = 0 →
+                          ∀ (v v' : L),
+                            a v ≠ 0 →
+                              a v' ≠ 0 →
+                                (quadraticChar F) (a v) = (quadraticChar F) (a v') →
+                                  ∑ μ, BD.FieldModel.Cray c e (v + (algebraMap F L) μ * z) =
+                                    ∑ μ, BD.FieldModel.Cray c e (v' + (algebraMap F L) μ * z)
+@BD.FieldModel.card_nonsquares_L : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [Algebra F L],
+  ringChar F ≠ 2 → Fintype.card L = Fintype.card F ^ 2 → 2 * ↑{y | ¬IsSquare y}.card = ↑(Fintype.card F) ^ 2 - 1
+@BD.FieldModel.affine_line_square_nonsquare : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (v z : L),
+        z ≠ 0 →
+          (∀ (κ : F), v ≠ (algebraMap F L) κ * z) →
+            (∃ μ, IsSquare (v + (algebraMap F L) μ * z)) ∧ ∃ μ, ¬IsSquare (v + (algebraMap F L) μ * z)
+@BD.FieldModel.lemma53 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l : L) (hl : l ≠ 0),
+                              ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) =
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯)) →
+                                ∀ (a : L →ₗ[F] F),
+                                  a ≠ 0 →
+                                    a (l ^ 2) = 0 →
+                                      ∃ ε,
+                                        (ε = 1 ∨ ε = -1) ∧
+                                          ∀ (l' : L),
+                                            l' ≠ 0 →
+                                              (Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset ↔
+                                                (quadraticChar F) (a (-e * l' ^ 2)) = ε)
+@BD.FieldModel.lemma53_P1 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l' : L) (hl' : l' ≠ 0),
+                              ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) =
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯)) →
+                                ∀ (a : L →ₗ[F] F),
+                                  a ≠ 0 →
+                                    a (-e * l' ^ 2) = 0 →
+                                      ∃ ε,
+                                        (ε = 1 ∨ ε = -1) ∧
+                                          ∀ (l : L),
+                                            l ≠ 0 →
+                                              (Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset ↔
+                                                (quadraticChar F) (a (l ^ 2)) = ε)
+@BD.FieldModel.chi_sum_one : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [Fintype L] [DecidableEq L] [inst_6 : Algebra F L] (Lset : Set (Submodule F (L × L)))
+  (W1 W2 : Submodule F (L × L)),
+  ↑(if W1 ∈ Lset then 1 else 0) + ↑(if W2 ∈ Lset then 1 else 0) = 1 →
+    ((if W1 ∈ Lset then 1 else 0) + if W2 ∈ Lset then 1 else 0) = 1
+@BD.FieldModel.affine_sum_of_O_empty : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0) (P0 : Projectivization F (L × L)),
+                          (∀ (l : L) (hl : l ≠ 0),
+                              ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) ≠
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯))) →
+                            (∀ (l' : L) (hl' : l' ≠ 0),
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) ≠
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯))) →
+                              ∀ (V Z : L),
+                                Z ≠ 0 →
+                                  (∀ (κ : F), V ≠ (algebraMap F L) κ * Z) →
+                                    2 * ∑ μ, BD.FieldModel.Cray c e (V + (algebraMap F L) μ * Z) +
+                                        (BD.FieldModel.Cray c e Z + BD.FieldModel.Cray c e ((algebraMap F L) η0 * Z)) =
+                                      1
+@BD.FieldModel.O_nonempty : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0) (P0 : Projectivization F (L × L)),
+                          ¬((∀ (l : L) (hl : l ≠ 0),
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) ≠
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯))) ∧
+                              ∀ (l' : L) (hl' : l' ≠ 0),
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) ≠
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯)))
+@BD.FieldModel.card_eta_prod : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F],
+  ringChar F ≠ 2 →
+    ∀ (κ : ℤ), κ = 1 ∨ κ = -1 → 2 * ↑{p | (quadraticChar F) (p.1 * p.2) = κ}.card = (↑(Fintype.card F) - 1) ^ 2
+@BD.FieldModel.O_P0_le_one : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l1 l2 : L) (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0),
+                              (∀ (κ : F), l2 ^ 2 ≠ (algebraMap F L) κ * l1 ^ 2) →
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l1, 0) ⋯)) =
+                                    ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l1, 0) ⋯)) →
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l2, 0) ⋯)) =
+                                      ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l2, 0) ⋯)) →
+                                    ∀ (a1 a2 : L →ₗ[F] F), a1 ≠ 0 → a2 ≠ 0 → a1 (l1 ^ 2) = 0 → a2 (l2 ^ 2) = 0 → False
+@BD.FieldModel.O_P1_le_one : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l1 l2 : L) (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0),
+                              (∀ (κ : F), -e * l2 ^ 2 ≠ (algebraMap F L) κ * (-e * l1 ^ 2)) →
+                                ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l1) ⋯)) =
+                                    ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l1) ⋯)) →
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l2) ⋯)) =
+                                      ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l2) ⋯)) →
+                                    ∀ (a1 a2 : L →ₗ[F] F),
+                                      a1 ≠ 0 → a2 ≠ 0 → a1 (-e * l1 ^ 2) = 0 → a2 (-e * l2 ^ 2) = 0 → False
+@BD.FieldModel.exists_form_vanishing : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  Fintype.card L = Fintype.card F ^ 2 → ∀ (z : L), ∃ a, a ≠ 0 ∧ a z = 0
+@BD.FieldModel.affine_sum_notO : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0) (P0 : Projectivization F (L × L)) (V Z : L),
+                          Z ≠ 0 →
+                            (∀ (κ : F), V ≠ (algebraMap F L) κ * Z) →
+                              (∀ (l : L) (hl : l ≠ 0),
+                                  Z = l * l →
+                                    ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) ≠
+                                      ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯))) →
+                                (∀ (l' : L) (hl' : l' ≠ 0),
+                                    -e * l' ^ 2 = Z →
+                                      ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) ≠
+                                        ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯))) →
+                                  2 * ∑ μ, BD.FieldModel.Cray c e (V + (algebraMap F L) μ * Z) +
+                                      (BD.FieldModel.Cray c e Z + BD.FieldModel.Cray c e ((algebraMap F L) η0 * Z)) =
+                                    1
+@BD.FieldModel.equation5 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l : L) (hl : l ≠ 0),
+                              ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (l, 0) ⋯)) =
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (a0 * l, 0) ⋯)) →
+                                ∀ (a : L →ₗ[F] F),
+                                  a ≠ 0 →
+                                    a (l ^ 2) = 0 →
+                                      ∃ ε,
+                                        (ε = 1 ∨ ε = -1) ∧
+                                          ∀ (y : L),
+                                            BD.FieldModel.Cray c e y -
+                                                BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                                              ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))
+@BD.FieldModel.equation5_P1 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (ha00 : a0 ≠ 0),
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∀ (P0 : Projectivization F (L × L)) (l' : L) (hl' : l' ≠ 0),
+                              ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, l') ⋯)) =
+                                  ↑(BD.FieldModel.kD Lset P0 (Projectivization.mk F (0, a0 * l') ⋯)) →
+                                ∀ (a : L →ₗ[F] F),
+                                  a ≠ 0 →
+                                    a (-e * l' ^ 2) = 0 →
+                                      ∃ ε,
+                                        (ε = 1 ∨ ε = -1) ∧
+                                          ∀ (y : L),
+                                            BD.FieldModel.Cray c e y -
+                                                BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                                              ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))
+@BD.FieldModel.theorem14a : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        a0 ≠ 0 →
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∃ a,
+                              a ≠ 0 ∧
+                                ∃ ε,
+                                  (ε = 1 ∨ ε = -1) ∧
+                                    ∀ (y : L),
+                                      BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                                        ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))
+@BD.FieldModel.theorem14a_points : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        a0 ≠ 0 →
+                          ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2 →
+                            ∃ a,
+                              a ≠ 0 ∧
+                                ∃ ε,
+                                  (ε = 1 ∨ ε = -1) ∧
+                                    ∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+                                      BD.FieldModel.nu e b = (algebraMap F L) η0 →
+                                        ∀ (v : L × L) (hv : v ≠ 0),
+                                          c (Projectivization.mk F v hv) -
+                                              c
+                                                (BD.pmap (BD.FieldModel.mulKEquiv e b hb0)
+                                                  (Projectivization.mk F v hv)) =
+                                            ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) ((BD.FieldModel.phiA e a) v))
+@BD.FieldModel.theorem14a_unique : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ) (e : L) (η0 : F) (a a' : L →ₗ[F] F) (ε ε' : ℤ),
+  ε = 1 ∨ ε = -1 →
+    ε' = 1 ∨ ε' = -1 →
+      (∀ (y : L),
+          BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+            ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))) →
+        (∀ (y : L),
+            BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+              ↑ε' / ↑(Fintype.card F) * ↑((quadraticChar F) (a' y))) →
+          ∀ (y : L), a y = 0 ↔ a' y = 0
+@BD.FieldModel.lineSum_of_points : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ) (e : L) (Lset : Set (Submodule F (L × L))),
+  (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+    ∀ (η0 : F) (a : L →ₗ[F] F) (ε : ℤ),
+      (∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+          BD.FieldModel.nu e b = (algebraMap F L) η0 →
+            ∀ (v : L × L) (hv : v ≠ 0),
+              c (Projectivization.mk F v hv) -
+                  c (BD.pmap (BD.FieldModel.mulKEquiv e b hb0) (Projectivization.mk F v hv)) =
+                ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) ((BD.FieldModel.phiA e a) v))) →
+        ∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+          BD.FieldModel.nu e b = (algebraMap F L) η0 →
+            ∀ (W : Submodule F (L × L)),
+              Module.finrank F ↥W = 2 →
+                ((if W ∈ Lset then 1 else 0) -
+                    if Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W ∈ Lset then 1 else 0) =
+                  ↑ε / ↑(Fintype.card F) * ↑(BD.etaSum (BD.FieldModel.phiA e a) W)
+@BD.FieldModel.tangents_of_lineSum : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))) (a : L →ₗ[F] F),
+            a ≠ 0 →
+              ∀ (ε : ℤ),
+                ε = 1 ∨ ε = -1 →
+                  ∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0) (W : Submodule F (L × L)),
+                    Module.finrank F ↥W = 2 →
+                      ((if W ∈ Lset then 1 else 0) -
+                            if Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W ∈ Lset then 1 else 0) =
+                          ↑ε / ↑(Fintype.card F) * ↑(BD.etaSum (BD.FieldModel.phiA e a) W) →
+                        (¬(W ∈ Lset ↔ Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W ∈ Lset) ↔
+                            W ∈ BD.tangents (BD.FieldModel.phiA e a) 1 ∪ BD.tangents (BD.FieldModel.phiA e a) (-1)) ∧
+                          (W ∈ BD.tangents (BD.FieldModel.phiA e a) 1 ∪ BD.tangents (BD.FieldModel.phiA e a) (-1) →
+                            (W ∈ Lset ↔ W ∈ BD.tangents (BD.FieldModel.phiA e a) ε))
+@BD.FieldModel.mem_image_sigma_iff : ∀ {F : Type u_1} [inst : Field F] [Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L] (e : L)
+  (Lset : Set (Submodule F (L × L))),
+  BD.FieldModel.C0Invariant e Lset →
+    ∀ (η0 : F),
+      η0 ≠ 0 →
+        ∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+          BD.FieldModel.nu e b = (algebraMap F L) η0 →
+            ∀ (W : Submodule F (L × L)),
+              (∃ W' ∈ Lset, Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W' = W) ↔
+                Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W ∈ Lset
+@BD.FieldModel.theorem14 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        a0 ≠ 0 →
+                          0 < ∑ P, c P →
+                            ∑ P, c P < ↑(Fintype.card F) ^ 2 + 1 →
+                              ∃ a,
+                                a ≠ 0 ∧
+                                  ∃ ε,
+                                    (ε = 1 ∨ ε = -1) ∧
+                                      (∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+                                          BD.FieldModel.nu e b = (algebraMap F L) η0 →
+                                            ∀ (v : L × L) (hv : v ≠ 0),
+                                              c (Projectivization.mk F v hv) -
+                                                  c
+                                                    (BD.pmap (BD.FieldModel.mulKEquiv e b hb0)
+                                                      (Projectivization.mk F v hv)) =
+                                                ↑ε / ↑(Fintype.card F) *
+                                                  ↑((quadraticChar F) ((BD.FieldModel.phiA e a) v))) ∧
+                                        ∀ (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0),
+                                          BD.FieldModel.nu e b = (algebraMap F L) η0 →
+                                            ∀ (W : Submodule F (L × L)),
+                                              Module.finrank F ↥W = 2 →
+                                                (¬(W ∈ Lset ↔
+                                                        ∃ W' ∈ Lset,
+                                                          Submodule.map (↑(BD.FieldModel.mulKEquiv e b hb0)) W' = W) ↔
+                                                    W ∈
+                                                      BD.tangents (BD.FieldModel.phiA e a) 1 ∪
+                                                        BD.tangents (BD.FieldModel.phiA e a) (-1)) ∧
+                                                  (W ∈
+                                                      BD.tangents (BD.FieldModel.phiA e a) 1 ∪
+                                                        BD.tangents (BD.FieldModel.phiA e a) (-1) →
+                                                    (W ∈ Lset ↔ W ∈ BD.tangents (BD.FieldModel.phiA e a) ε))
+BD.gcd_sq_add_one_odd : ∀ (q : ℕ), Odd q → (q ^ 2 + 1).gcd (q + 1) = 2
+BD.gcd_sq_add_one_even : ∀ (q : ℕ), Even q → (q ^ 2 + 1).gcd (q + 1) = 1
+BD.eq_half_of_dvd : ∀ (q x : ℕ), Odd q → 0 < x → x < q ^ 2 + 1 → (q ^ 2 + 1) / 2 ∣ x → x = (q ^ 2 + 1) / 2
+@BD.FieldModel.bd_satisfies_theorem11 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (a : L →ₗ[F] F),
+            a ≠ 0 →
+              ∀ (ε : ℤ),
+                ε = 1 ∨ ε = -1 →
+                  BD.IsCLClass (BD.bdSet (BD.FieldModel.phiA e a) ε) ∧
+                    BD.IsCLClass (BD.bdComplSet (BD.FieldModel.phiA e a) ε) ∧
+                      ((∃ W, Module.finrank F ↥W = 2 ∧ W ∈ BD.bdSet (BD.FieldModel.phiA e a) ε) ∧
+                          ∃ W, Module.finrank F ↥W = 2 ∧ W ∉ BD.bdSet (BD.FieldModel.phiA e a) ε) ∧
+                        ((∃ W, Module.finrank F ↥W = 2 ∧ W ∈ BD.bdComplSet (BD.FieldModel.phiA e a) ε) ∧
+                            ∃ W, Module.finrank F ↥W = 2 ∧ W ∉ BD.bdComplSet (BD.FieldModel.phiA e a) ε) ∧
+                          ∑ P, BD.bdWeight (BD.FieldModel.phiA e a) ε P = (↑(Fintype.card F) ^ 2 + 1) / 2
+@BD.FieldModel.nu_lineVec : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [Fintype L] [DecidableEq L] [Algebra F L] (e : L) (b : L × L) (l l' α : L),
+  BD.FieldModel.nu e (BD.FieldModel.lineVec e b l l' α) =
+    BD.FieldModel.nu e b * (l ^ 2 * α ^ 2 + -e * l' ^ 2 * (α ^ Fintype.card F) ^ 2)
+@BD.FieldModel.nu_tauE : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L] (e : L) (b : L × L)
+  (hb0 : BD.FieldModel.nu e b ≠ 0) (η0 : F) (hη00 : η0 ≠ 0) (a0 : L) (ha0 : a0 * a0 = (algebraMap F L) η0) (v : L × L),
+  BD.FieldModel.nu e ((BD.FieldModel.tauE e b hb0 η0 hη00 a0 ha0) v) = (algebraMap F L) η0 * BD.FieldModel.nu e v
+@BD.FieldModel.tauE_map_lineW : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L] (e : L)
+  (b : L × L) (hb0 : BD.FieldModel.nu e b ≠ 0) (η0 : F) (hη00 : η0 ≠ 0) (a0 : L) (ha0 : a0 * a0 = (algebraMap F L) η0)
+  (l l' : L),
+  Submodule.map (↑(BD.FieldModel.tauE e b hb0 η0 hη00 a0 ha0)) (BD.FieldModel.lineW e b hb0 l l') =
+    BD.FieldModel.lineW e b hb0 l l'
+@BD.FieldModel.etaSum_zero_of_tau : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L] (e : L) (η0 : F),
+  ¬IsSquare η0 →
+    ∀ (a : L →ₗ[F] F) (W : Submodule F (L × L)) (τ : (L × L) ≃ₗ[F] L × L),
+      Submodule.map (↑τ) W = W →
+        (∀ (v : L × L), BD.FieldModel.nu e (τ v) = (algebraMap F L) η0 * BD.FieldModel.nu e v) →
+          BD.etaSum (BD.FieldModel.phiA e a) W = 0
+@BD.FieldModel.card_singOn_of_tau : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L] (e : L) (η0 : F),
+  ¬IsSquare η0 →
+    ∀ (a : L →ₗ[F] F) (W : Submodule F (L × L)),
+      Module.finrank F ↥W = 2 →
+        ∀ (τ : (L × L) ≃ₗ[F] L × L),
+          Submodule.map (↑τ) W = W →
+            (∀ (v : L × L), BD.FieldModel.nu e (τ v) = (algebraMap F L) η0 * BD.FieldModel.nu e v) →
+              ringChar F ≠ 2 →
+                Fintype.card L = Fintype.card F ^ 2 →
+                  ¬IsSquare e →
+                    a ≠ 0 →
+                      (BD.singOn (BD.FieldModel.phiA e a) W).card = 0 ∨ (BD.singOn (BD.FieldModel.phiA e a) W).card = 2
+@BD.FieldModel.line_parity : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a : L →ₗ[F] F) (ε : ℤ),
+                      ε = 1 ∨ ε = -1 →
+                        (∀ (y : L),
+                            BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                              ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))) →
+                          ∀ (W : Submodule F (L × L)),
+                            Module.finrank F ↥W = 2 →
+                              ∀ (τ : (L × L) ≃ₗ[F] L × L),
+                                Submodule.map (↑τ) W = W →
+                                  (∀ (v : L × L),
+                                      BD.FieldModel.nu e (τ v) = (algebraMap F L) η0 * BD.FieldModel.nu e v) →
+                                    (∀ (v : L × L), τ (τ v) = η0 • v) →
+                                      ∀ (P0 : Projectivization F (L × L)) (X : ℤ),
+                                        ∑ P, c P = ↑X →
+                                          ↑(if W ∈ Lset then 1 else 0) =
+                                            ↑(↑(BD.FieldModel.nP Lset P0) - X) +
+                                              ↑↑{P ∈ BD.ptsOn W |
+                                                      (quadraticChar F) ((BD.FieldModel.phiA e a) P.rep) = ε}.card
+@BD.FieldModel.lemma61 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a : L →ₗ[F] F),
+                      a ≠ 0 →
+                        ∀ (ε : ℤ),
+                          ε = 1 ∨ ε = -1 →
+                            (∀ (y : L),
+                                BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                                  ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))) →
+                              ∀ (W : Submodule F (L × L)),
+                                Module.finrank F ↥W = 2 →
+                                  ∀ (τ : (L × L) ≃ₗ[F] L × L),
+                                    Submodule.map (↑τ) W = W →
+                                      (∀ (v : L × L),
+                                          BD.FieldModel.nu e (τ v) = (algebraMap F L) η0 * BD.FieldModel.nu e v) →
+                                        (∀ (v : L × L), τ (τ v) = η0 • v) →
+                                          ∀ (P0 : Projectivization F (L × L)) (X : ℤ),
+                                            ∑ P, c P = ↑X →
+                                              ∑ v with v ≠ 0 ∧ v ∈ W,
+                                                  (BD.FieldModel.wfun c e η0 (BD.FieldModel.nu e v) -
+                                                    BD.FieldModel.wstar (BD.FieldModel.c3const Lset P0 X) a
+                                                      (BD.FieldModel.nu e v)) =
+                                                0
+@BD.FieldModel.ortho_alpha : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                ∀ (η0 : F),
+                  ¬IsSquare η0 →
+                    ∀ (a0 : L),
+                      a0 * a0 = (algebraMap F L) η0 →
+                        ∀ (a : L →ₗ[F] F),
+                          a ≠ 0 →
+                            ∀ (ε : ℤ),
+                              ε = 1 ∨ ε = -1 →
+                                (∀ (y : L),
+                                    BD.FieldModel.Cray c e y - BD.FieldModel.Cray c e ((algebraMap F L) η0 * y) =
+                                      ↑ε / ↑(Fintype.card F) * ↑((quadraticChar F) (a y))) →
+                                  ∀ (P0 : Projectivization F (L × L)) (X : ℤ),
+                                    ∑ P, c P = ↑X →
+                                      ∀ (b : L × L),
+                                        BD.FieldModel.nu e b ≠ 0 →
+                                          ∀ (l l' : L),
+                                            l ≠ 0 →
+                                              ∑ α with α ≠ 0,
+                                                  (BD.FieldModel.wfun c e η0
+                                                      (BD.FieldModel.nu e b *
+                                                        (l ^ 2 * α ^ 2 + -e * l' ^ 2 * (α ^ Fintype.card F) ^ 2)) -
+                                                    BD.FieldModel.wstar (BD.FieldModel.c3const Lset P0 X) a
+                                                      (BD.FieldModel.nu e b *
+                                                        (l ^ 2 * α ^ 2 + -e * l' ^ 2 * (α ^ Fintype.card F) ^ 2))) =
+                                                0
+@BD.FieldModel.fixed_mem_F : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [Fintype L] [DecidableEq L] [inst_6 : Algebra F L] (y : L),
+  y ^ Fintype.card F = y → ∃ f, (algebraMap F L) f = y
+@BD.FieldModel.sum_mulChar_ratio : ∀ {L : Type u_1} [inst : Field L] [inst_1 : Fintype L] [DecidableEq L]
+  (ψ : MulChar L ℂ), ψ ≠ 1 → ∀ (c1 c2 : L), c1 ≠ c2 → ∑ z, ψ (z + c1) * ψ⁻¹ (z + c2) = -1
+@BD.FieldModel.inner_eq : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (ψ : MulChar L ℂ),
+        (∀ (f : F), f ≠ 0 → ψ ((algebraMap F L) f) = 1) →
+          ∀ (α β : L),
+            α ≠ 0 →
+              β ≠ 0 →
+                α ^ 2 * (β ^ Fintype.card F) ^ 2 = β ^ 2 * (α ^ Fintype.card F) ^ 2 →
+                  ∑ z,
+                      (1 - (BD.FieldModel.etaC L) z) *
+                        (ψ (α ^ 2 + (α ^ Fintype.card F) ^ 2 * z) * ψ⁻¹ (β ^ 2 + (β ^ Fintype.card F) ^ 2 * z)) =
+                    ↑(Fintype.card F) ^ 2
+@BD.FieldModel.inner_ne_re : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      BD.FieldModel.Weil3 L →
+        ∀ (ψ : MulChar L ℂ),
+          ψ ≠ 1 →
+            ∀ (α β : L),
+              α ≠ 0 →
+                β ≠ 0 →
+                  α ^ 2 * (β ^ Fintype.card F) ^ 2 ≠ β ^ 2 * (α ^ Fintype.card F) ^ 2 →
+                    -(2 * ↑(Fintype.card F) + 1) ≤
+                      (∑ z,
+                          (1 - (BD.FieldModel.etaC L) z) *
+                            (ψ (α ^ 2 + (α ^ Fintype.card F) ^ 2 * z) * ψ⁻¹ (β ^ 2 + (β ^ Fintype.card F) ^ 2 * z))).re
+@BD.FieldModel.card_eq_pairs : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (η0 : F),
+        ¬IsSquare η0 →
+          ∀ (a0 : L),
+            a0 * a0 = (algebraMap F L) η0 →
+              ∀ (α : L),
+                α ≠ 0 →
+                  2 * (Fintype.card F - 1) ≤
+                    {β | β ≠ 0 ∧ α ^ 2 * (β ^ Fintype.card F) ^ 2 = β ^ 2 * (α ^ Fintype.card F) ^ 2}.card
+@BD.FieldModel.lemma62 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      BD.FieldModel.Weil3 L →
+        ∀ (η0 : F),
+          ¬IsSquare η0 →
+            ∀ (a0 : L),
+              a0 * a0 = (algebraMap F L) η0 →
+                ∀ (ψ : MulChar L ℂ),
+                  (∀ (f : F), f ≠ 0 → ψ ((algebraMap F L) f) = 1) →
+                    ψ ^ 2 ≠ 1 → ∃ z, ¬IsSquare z ∧ BD.FieldModel.Ssum ψ z ≠ 0
+@BD.FieldModel.sum_mulChar_eq_zero : ∀ {L : Type u_1} [inst : Field L] [inst_1 : Fintype L] [DecidableEq L] (a : L),
+  a ≠ 1 → ∑ ψ, ψ a = 0
+@BD.FieldModel.inversion : ∀ {L : Type u_1} [inst : Field L] [inst_1 : Fintype L] [DecidableEq L] (g : L → ℂ) (y : L),
+  y ≠ 0 → ∑ ψ, ψ y * BD.FieldModel.ghat g ψ = ↑(Fintype.card (MulChar L ℂ)) * g y
+@BD.FieldModel.lemma63 : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [DecidableEq F] {L : Type u_2}
+  [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      BD.FieldModel.Weil3 L →
+        ∀ (η0 : F),
+          ¬IsSquare η0 →
+            ∀ (a0 : L),
+              a0 * a0 = (algebraMap F L) η0 →
+                ∀ (G : L → ℚ),
+                  (∀ (f : F), f ≠ 0 → ∀ (y : L), G ((algebraMap F L) f * y) = G y) →
+                    (∀ (c : L), c ≠ 0 → ∑ α with α ≠ 0, G (c * α ^ 2) = 0) →
+                      (∀ (c : L),
+                          c ≠ 0 →
+                            ∀ (z : L),
+                              ¬IsSquare z → ∑ α with α ≠ 0, G (c * (α ^ 2 + (α ^ Fintype.card F) ^ 2 * z)) = 0) →
+                        ∀ (y : L), y ≠ 0 → G y = 0
+@BD.FieldModel.weil3_of_weilBoundSplit : ∀ {K : Type u_1} [inst : Field K] [inst_1 : Fintype K]
+  [inst_2 : DecidableEq K], BD.FieldModel.WeilBoundSplit K → BD.FieldModel.Weil3 K
+@BD.FieldModel.theorem11_only_if : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L]
+  (c : Projectivization F (L × L) → ℚ),
+  ringChar F ≠ 2 →
+    Fintype.card L = Fintype.card F ^ 2 →
+      ∀ (e : L),
+        ¬IsSquare e →
+          ∀ (Lset : Set (Submodule F (L × L))),
+            (∀ (W : Submodule F (L × L)), Module.finrank F ↥W = 2 → ∑ P ∈ BD.ptsOn W, c P = if W ∈ Lset then 1 else 0) →
+              BD.FieldModel.C0Invariant e Lset →
+                BD.FieldModel.Weil3 L →
+                  (∃ W, Module.finrank F ↥W = 2 ∧ W ∈ Lset) →
+                    (∃ W, Module.finrank F ↥W = 2 ∧ W ∉ Lset) →
+                      ∃ a,
+                        a ≠ 0 ∧
+                          ∃ ε,
+                            (ε = 1 ∨ ε = -1) ∧
+                              ((∀ (W : Submodule F (L × L)),
+                                  Module.finrank F ↥W = 2 → (W ∈ Lset ↔ W ∈ BD.bdSet (BD.FieldModel.phiA e a) ε)) ∨
+                                ∀ (W : Submodule F (L × L)),
+                                  Module.finrank F ↥W = 2 → (W ∈ Lset ↔ W ∈ BD.bdComplSet (BD.FieldModel.phiA e a) ε))
+@BD.FieldModel.theorem11C0_of_weil : ∀ {F : Type u_1} [inst : Field F] [inst_1 : Fintype F] [inst_2 : DecidableEq F]
+  {L : Type u_2} [inst_3 : Field L] [inst_4 : Fintype L] [inst_5 : DecidableEq L] [inst_6 : Algebra F L],
+  ringChar F ≠ 2 → Fintype.card L = Fintype.card F ^ 2 → BD.FieldModel.WeilBoundSplit L → BD.FieldModel.Theorem11C0 F L
+BD.NonVacuity.bd_PG33 : ∃ e a,
+  ∃ (_ : ¬IsSquare e) (_ : a ≠ 0),
+    BD.IsCLClass (BD.bdSet (BD.FieldModel.phiA e a) 1) ∧ ∑ P, BD.bdWeight (BD.FieldModel.phiA e a) 1 P = 5

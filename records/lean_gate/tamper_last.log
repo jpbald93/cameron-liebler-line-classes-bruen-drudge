@@ -1,0 +1,50 @@
+ok sum_eta_affine_zero rejected (exit 1)
+hb : b ≠ 0
+x : F
+a✝ : x ∈ univ
+hx : ¬x = 0
+this : ∑ μ, η (0 + μ * (b * x)) = 1
+⊢ ∑ y, η (a * x ^ 2 + b * x * y + c * y ^ 2) = 0
+ok card_quadric_value rejected (exit 1)
+ha : a ≠ 0
+ε : ℤ
+hQ : ↑(#{P | (phiA e a) P.rep = 0}) = ↑(Fintype.card F) ^ 2 + 2
+hS : ∑ P, ηF ((phiA e a) P.rep) = 0
+hS' : ∑ P, ↑(ηF ((phiA e a) P.rep)) = 0
+⊢ ↑(↑(Fintype.card F) ^ 2 + 2) = ↑(↑(Fintype.card F) ^ 2 + 1)
+ok isometry_orbits_sign rejected (exit 1)
+h : g P.rep = μ • R.rep
+hval : Φ P.rep = μ ^ 2 * Φ R.rep
+hR : ¬Φ R.rep = 0
+⊢ η (Φ R.rep) ≠ η (Φ R.rep)
+BD/Orthogonal.lean:181:46: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `hη ?a✝` is a proof of
+  False
+ok gcd_odd_value rejected (exit 1)
+BD/Theorem11.lean:32:85: error: unsolved goals
+k : ℕ
+h1 : (2 * k + 1) ^ 2 + 1 = (2 * k + 1 + 1) * (2 * k) + 2
+this : 2 * k + 1 + 1 = (k + 1) * 2
+⊢ 2 = 1
+ok theorem12_half_value rejected (exit 1)
+BD/Rays.lean:416:4: error: Type mismatch
+  h
+has type
+  ∑ P, c P = (↑(Fintype.card F) ^ 2 + 1) / 2
+but is expected to have type
+  ∑ P, c P = (↑(Fintype.card F) ^ 2 + 2) / 2
+ok bd_isCLClass_compl_sign rejected (exit 1)
+c : ℙ F V → ℚ
+hc : ∀ (W : Submodule F V), Module.finrank F ↥W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ (bdSet Φ (-ε))ᶜ then 1 else 0
+W : Submodule F V
+hW : Module.finrank F ↥W = 2
+hm : W ∉ bdComplSet Φ ε
+⊢ (if W ∈ (bdSet Φ (-ε))ᶜ then 1 else 0) = if W ∈ bdComplSet Φ ε then 1 else 0
+ok lemma51_ii_count rejected (exit 1)
+but is expected to have type
+  ((((if Submodule.span F (Set.range ![(l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+          if Submodule.span F (Set.range ![(l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) +
+        if Submodule.span F (Set.range ![(a0 * l, 0), (0, l')]) ∈ Lset then 1 else 0) +
+      if Submodule.span F (Set.range ![(a0 * l, 0), (0, a0 * l')]) ∈ Lset then 1 else 0) =
+    3
+ok weil_drops_hyp rejected (exit 1)
+BD/Theorem11Proof.lean:193:28: error(lean.unknownIdentifier): Unknown identifier `hF`

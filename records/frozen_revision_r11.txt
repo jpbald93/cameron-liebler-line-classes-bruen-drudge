@@ -1,0 +1,8 @@
+revision: r11
+frozen_at: 2026-12-28T21:26:42Z
+PAPER.md sha256: 2af2c7fcc6158f80948704c99463397b56964c9b0dc8992ae3907f4e6d3e56fa
+paper.pdf sha256: e3e14e416f34ef205508b5ea39486ec94115c243a006bdcebf9f102729e4395d
+paper.tex sha256: 28101a1a48187b326cb308929c35efdebbdfe673ecc23c3d69316c00f33ff7fc
+lean commit: bf56c8ac2af7cd3719df75c95535323c49e001f3
+supplement cl-singer-bruen-drudge.zip sha256: 877c25d12280c99594912ddf7347948bed94b13b43efd7c5853493e9829375e5
+text: round-10 review edits applied (commit pin in title block, abstract scope, (P3) similarity argument, §9.1/§9.2/§9.5/§9.6 rewrites incl. the Weil definitions restated, §7 wording, Remark 8.4 opening, records to r11, LAYER14 rows, host-name scrub); 18 pp PDF; Lean core v5 at bf56c8ac

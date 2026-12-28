@@ -1,0 +1,4 @@
+q=27 |H|=365 N=56: 1150 line patterns, x = multiple of 365  (setup 0s)  [k_0 = max]
+   x=365: OPTIMAL, 29 solutions (322s)
+      27 with (n: number of orbits) = {14: 2, 378: 27, 406: 27}
+      2 with (n: number of orbits) = {351: 27, 379: 27, 743: 2}

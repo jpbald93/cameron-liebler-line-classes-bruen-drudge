@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/work/.genteam/agents/agent_r7dvtqfv8ctz/AFM/PaperBruenDrudge/records/repro/independent/indep_bd.py", line 299, in <module>
+    main(int(sys.argv[1]), int(sys.argv[2]))
+  File "/home/work/.genteam/agents/agent_r7dvtqfv8ctz/AFM/PaperBruenDrudge/records/repro/independent/indep_bd.py", line 186, in main
+    assert len(lines0) == q * q + q + 1, (len(lines0), q * q + q + 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (3270, 91)

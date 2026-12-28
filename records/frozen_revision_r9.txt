@@ -1,0 +1,6 @@
+revision: r9
+frozen_at: 2026-12-28T05:34:02Z
+PAPER.md sha256: e18669f63f01853fb68856c135b532a394b3c73f373b0dbd4a48d0a393ad936d
+paper.pdf sha256: 6b816b8e661a3d17c74c27e4c9ffc1e303398208f19178c9b0787a19ab8aa2f0
+supplement cl-singer-bruen-drudge.zip sha256: 877c25d12280c99594912ddf7347948bed94b13b43efd7c5853493e9829375e5
+text: round-8 review edits applied (P3 corrected via [Ih24, 5.1.1] count; Lemma 5.2 variable; Remark 8.4 opening; symmetry sentence; pairwise-distinct rotations; solver-status wording; comparator whitelist sentence; records); 15 pp PDF; no Lean core

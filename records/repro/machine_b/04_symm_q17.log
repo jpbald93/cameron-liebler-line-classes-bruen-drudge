@@ -1,0 +1,4 @@
+q=17 |H|=145 N=36: 470 line patterns, x = multiple of 145  (setup 0s)  [k_0 = max]
+   x=145: OPTIMAL, 19 solutions (23s)
+      17 with (n: number of orbits) = {9: 2, 153: 17, 171: 17}
+      2 with (n: number of orbits) = {136: 17, 154: 17, 298: 2}

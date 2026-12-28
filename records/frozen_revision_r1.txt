@@ -1,0 +1,7 @@
+revision: r1
+frozen_at: 2026-12-28T03:30:00Z
+PAPER.md sha256: 6cb4fde08507ac4b9e739e88a4aabe203c786c0349cfc74f9d8b051bfbbfeee0
+paper.pdf sha256: 436511bbf4ef45814897a2b90c5a3fa97372dd2ce305353d542e3483741038b1
+supplement cl-singer-bruen-drudge.zip sha256: 877c25d12280c99594912ddf7347948bed94b13b43efd7c5853493e9829375e5
+author manuscript paper/singer.tex sha256: 0ad6cc3104fa430ee20edef16de243bc7bf0005c94bc1dfa305b0c2538cc035f
+text: house format of the author's manuscript of 27 December 2026; 14 pp PDF; no Lean core

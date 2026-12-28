@@ -1,0 +1,4 @@
+q=7 |H|=25 N=16: 90 line patterns, x = multiple of 25  (setup 0s)  [k_0 = max]
+   x=25: OPTIMAL, 9 solutions (2s)
+      7 with (n: number of orbits) = {4: 2, 28: 7, 36: 7}
+      2 with (n: number of orbits) = {21: 7, 29: 7, 53: 2}

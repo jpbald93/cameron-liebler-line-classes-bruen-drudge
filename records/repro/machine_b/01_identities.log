@@ -1,0 +1,12 @@
+q=3: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=3: 36 non-spread lines through a point; (1) holds on 36, (2) holds on 36: PASS
+q=5: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=5: 150 non-spread lines through a point; (1) holds on 150, (2) holds on 150: PASS
+q=7: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=7: 392 non-spread lines through a point; (1) holds on 392, (2) holds on 392: PASS
+q=9: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=9: 810 non-spread lines through a point; (1) holds on 810, (2) holds on 810: PASS
+q=11: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=11: 1452 non-spread lines through a point; (1) holds on 1452, (2) holds on 1452: PASS
+q=13: (M) 60/60  (T1) 60/60  (T2) 60/60  (T3) 60/60  (T4) 120/120  (B) 60/60: PASS
+q=13: 2366 non-spread lines through a point; (1) holds on 2366, (2) holds on 2366: PASS

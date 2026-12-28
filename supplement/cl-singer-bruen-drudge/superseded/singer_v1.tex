@@ -1,0 +1,302 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newcommand{\PG}{\mathrm{PG}}\newcommand{\AG}{\mathrm{AG}}\newcommand{\F}{\mathbb{F}}\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cL}{\mathcal{L}}\newcommand{\cQ}{\mathcal{Q}}\newcommand{\Tan}{\mathrm{Tan}}\newcommand{\Sec}{\mathrm{Sec}}\newcommand{\Ext}{\mathrm{Ext}}
+\newcommand{\Tr}{\mathrm{Tr}}\newcommand{\N}{\mathrm{N}}\newcommand{\St}{\mathrm{St}}\newcommand{\BD}{\mathrm{BD}}
+\title{Cameron--Liebler line classes and the Singer cycle of $\PG(3,q)$:\\ a characterisation of the Bruen--Drudge classes\\ by a cyclic group of order $(q^2+1)/2$}
+\author{Draft v1, 27 December 2026\\[2pt] \small prepared for Joshua Bald (ORCID 0009-0002-1317-6489) with AI assistance;\\ \small not yet checked by an expert}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $S$ be a Singer cycle of $\PG(3,q)$ and $H\le S$. Using two results on collineations of Cameron--Liebler line classes
+proved earlier \cite{Bcoll}, a non-trivial class stabilised by $H$ can exist only if $|H|$ is coprime to $q+1$, and then $|H|$
+divides its parameter. So for $q$ even nothing is left at the top, and for $q$ odd the largest subgroup that can occur is the
+group $C_0$ of order $(q^2+1)/2$, with parameter $(q^2+1)/2$; the Bruen--Drudge classes of the $q+1$ elliptic quadrics that are
+orbits of the group of order $q^2+1$ are examples. We prove that every non-trivial class $\cL$ stabilised by $C_0$ is tied to
+exactly one of these quadrics $Q$: its symmetric difference with its image under the involution of $S$ is the set of all
+tangent lines of $Q$, and it contains the tangent lines of $Q$ exactly as a Bruen--Drudge class does. We then reduce the
+statement ``$\cL$ is a Bruen--Drudge class of $Q$ or the complement of one'' to a rank condition on $q+1$ explicit $\{0,\pm1\}$
+vectors of length $q+1$, and verify this condition by exact computation for every odd prime power $q<2000$. For
+these $q$ the classes stabilised by $C_0$ are therefore exactly the $2(q+1)$ Bruen--Drudge classes and their complements.
+An independent exhaustive enumeration confirms this for $q\le 27$. We did not find these statements in arXiv, OpenAlex,
+GitHub, Mathlib or Zenodo (Section~\ref{sec:search}). No new class is found: the outcome of this census is negative.
+\end{abstract}
+
+\section{Introduction}
+A \emph{Cameron--Liebler line class} with parameter $x$ of $\PG(3,q)$ is a set $\cL$ of lines whose characteristic vector
+$\chi_\cL$ lies in the row space of the point--line incidence matrix $M$; equivalently $\cL$ meets every line spread in $x$
+lines \cite{CL82,Pe91}. Then $|\cL|=x(q^2+q+1)$, and $\cL$ is \emph{trivial} if $x\in\{0,1,2,q^2-1,q^2,q^2+1\}$. For $q$ odd,
+Bruen and Drudge \cite{BD99} constructed classes with $x=(q^2+1)/2$ from an elliptic quadric $Q$ with quadratic form $F$: the points off $Q$ fall into
+two sets according to the quadratic character $\eta(F(P))$, every tangent line has its $q$ points off $Q$ in one of the two sets,
+and
+\[ \BD^{\pm}(Q)=\Sec(Q)\cup T^{\pm}(Q), \]
+where $\Sec(Q)$, $\Ext(Q)$, $\Tan(Q)$ are the secant, external and tangent lines and $T^{\pm}(Q)$ consists of the tangent lines whose
+points off $Q$ have $\eta(F)=\pm1$. The complement of $\BD^{\pm}(Q)$ is $\Ext(Q)\cup T^{\mp}(Q)$.
+
+Most known classes were found by prescribing a group. The cyclic group of order $q^2+q+1$ fixing a point and a plane has been
+used with great success \cite{Ro13,DDMR16,FMX15,FMRXZ21}. This note looks at the other large cyclic groups of $\PG(3,q)$: the subgroups of a
+Singer cycle. Let $K=\F_{q^4}\supset L=\F_{q^2}\supset F=\F_q$, identify $\PG(3,q)$ with $\PG(K)$, and let $S=K^*/F^*$, cyclic of order
+$(q+1)(q^2+1)$. It contains the group $K_0=L^*/F^*$ of order $q+1$, which fixes every line of the regular spread
+$\Sigma=\{Lv\}$, and the group $C$ of order $q^2+1$, whose point orbits are $q+1$ elliptic quadrics partitioning the point set
+\cite{Eb85}; we call this set of quadrics the \emph{pencil} $\cQ$. For $q$ odd, $C\cap K_0=\langle\sigma\rangle$ has order $2$, and
+$C_0$ denotes the subgroup of index $2$ of $C$, of odd order $(q^2+1)/2$.
+
+\begin{theorem}\label{thm:singer}
+Let $H\le S$ stabilise a Cameron--Liebler line class $\cL$ with parameter $x$.
+\begin{itemize}
+\item[\rm(a)] If $\gcd(|H|,q+1)>1$, then $x\in\{0,q^2+1\}$.
+\item[\rm(b)] If $\gcd(|H|,q+1)=1$, then $|H|$ divides $x$.
+\end{itemize}
+In particular $C$ stabilises only the empty set and the set of all lines; for $q$ even a subgroup of $S$ stabilising a class with
+$0<x<q^2+1$ is a proper subgroup of $C$; for $q$ odd it is contained in $C_0$, and a class with $0<x<q^2+1$ stabilised by $C_0$ has $x=(q^2+1)/2$.
+\end{theorem}
+Theorem~\ref{thm:singer} is a direct consequence of \cite[Theorems 6.2 and 6.5, Corollary 6.6]{Bcoll}; we include the short proof.
+The same argument shows that the torus of order $(q+1)^2$ fixing two skew lines stabilises only trivial classes, because it
+contains the kernel of a regular spread. So among the groups considered here only $C_0$ ($q$ odd) and its subgroups, and
+the proper subgroups of $C$ ($q$ even), are of interest.
+
+\begin{theorem}\label{thm:structure}
+Let $q$ be odd and let $\cL$ be a Cameron--Liebler line class with $0<x<q^2+1$ stabilised by $C_0$, with weights $c$
+$($so that $\chi_\cL=M^{\!\top}c)$. Then there are a unique quadric $Q\in\cQ$, with quadratic form $F$, and a sign $\varepsilon$ such that
+\begin{itemize}
+\item[\rm(a)] $c(P)-c(\sigma P)=\dfrac{\varepsilon}{q}\,\eta(F(P))$ for every point $P$ $($with $\eta(0)=0)$;
+\item[\rm(b)] $\cL\,\triangle\,\cL^{\sigma}=\Tan(Q)$, and $\cL\cap\Tan(Q)=T^{\varepsilon}(Q)$, $\cL^\sigma\cap\Tan(Q)=T^{-\varepsilon}(Q)$.
+\end{itemize}
+\end{theorem}
+
+To finish one has to show that $\cL$ contains all secants of $Q$ and no external line, or the other way round. We reduce this to
+linear algebra. Let $P(L)=L^*/F^*$, a projective line whose points we call \emph{directions}; it indexes $\cQ$. Let $P_0$ (resp.\ $P_1$) be
+the set of the $(q+1)/2$ directions on which the norm $\N_{L/F}$ is a square (resp.\ a non-square). For independent $s,t\in L$ let
+$h_{s,t}$ be the function on $P(L)$ with $h_{s,t}(\langle s+\mu t\rangle)=\eta(\mu)$ for $\mu\in F^*$ and
+$h_{s,t}(\langle s\rangle)=h_{s,t}(\langle t\rangle)=0$; up to sign it depends only on the directions $A=\langle s\rangle$, $B=\langle t\rangle$,
+and we write $h_{A,B}$. Its values sum to $0$.
+
+\begin{definition}\label{def:S}
+For $A\in P_0$ let $V_A$ be the span of the $(q+1)/2$ functions $h_{A,B}$, $B\in P_1$, and let $\St$ be the space of all functions on $P(L)$ with sum $0$ $($of dimension $q)$.
+A pair $\{A,A'\}\subseteq P_0$ is \emph{spanning} if $V_A+V_{A'}=\St$. The \emph{spanning condition} $\mathsf S(q)$ says that there is a spanning pair.
+$($Multiplication by a square of $L$ permutes $P_0$ transitively and maps spanning pairs to spanning pairs, so under $\mathsf S(q)$ every $A\in P_0$ lies in a spanning pair.
+Multiplication by a non-square exchanges $P_0$ and $P_1$, so the condition with the roles of $P_0$ and $P_1$ exchanged is equivalent.$)$
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+Let $q$ be odd and assume $\mathsf S(q)$. Then the Cameron--Liebler line classes with $0<x<q^2+1$ stabilised by $C_0$ are exactly the
+$2(q+1)$ Bruen--Drudge classes $\BD^{\pm}(Q)$, $Q\in\cQ$, and their $2(q+1)$ complements.
+\end{theorem}
+
+\begin{theorem}[computer]\label{thm:comp}
+$\mathsf S(q)$ holds for each of the $323$ odd prime powers $q<2000$; hence the conclusion of Theorem~\ref{thm:main} holds for these $q$. For $q\le349$ all pairs were tested: every pair
+$\{A,A'\}\subseteq P_0$ was found to be spanning, with the possible exception of four pairs through each $A$ when $q=169$ or $q=289$.
+\end{theorem}
+\begin{corollary}\label{cor:prime}
+{\rm(a)} If $q$ is even and $q^2+1$ is prime $(q=2,4,16)$, no non-identity element of a Singer cycle stabilises a class with $0<x<q^2+1$.
+{\rm(b)} If $q<2000$ is odd and $(q^2+1)/2$ is prime $(q=3,5,11,19,25,29,\dots)$, a class with $0<x<q^2+1$ stabilised by a non-identity element of a Singer cycle is a Bruen--Drudge class or the complement of one.
+\end{corollary}
+\begin{proof} By Theorem~\ref{thm:singer} the element generates $C$ in case (a), which is impossible, and $C_0$ in case (b), where Theorem~\ref{thm:comp} applies.\end{proof}
+The computation behind Theorem~\ref{thm:comp} is exact (ranks modulo a prime; Section~\ref{sec:comp}) and takes about a quarter of an hour. For $q\le27$ the conclusion of Theorem~\ref{thm:main}
+was also obtained by a complete enumeration with an integer solver, which does not use the theory of Sections~\ref{sec:model}--\ref{sec:lin}.
+
+\begin{conjecture}\label{conj}
+$\mathsf S(q)$ holds for every odd prime power $q$. Consequently $($Theorem~\ref{thm:main}$)$, for every odd $q$ a Cameron--Liebler line class of $\PG(3,q)$ that admits a
+cyclic group of order $(q^2+1)/2$ is empty, the set of all lines, a Bruen--Drudge class, or the complement of one.
+\end{conjecture}
+Written out, $\mathsf S(q)$ is the non-vanishing of a determinant whose entries are cubic character sums
+$\sum_{c}\eta((c-B)(c-a')(c-B'))$, that is, traces of Frobenius of Legendre curves (Remark~\ref{rem:elliptic}); we have no proof for general $q$, and the two
+exceptional values in Theorem~\ref{thm:comp} suggest that single pairs can fail.
+A cyclic subgroup of order $(q^2+1)/2$ of $\mathrm{PGL}(4,q)$ is conjugate to $C_0$: it contains an element of prime order $r$ with $\mathrm{ord}_r(q)=4$
+(a primitive prime divisor of $q^4-1$ is odd and divides $q^2+1$), and the centraliser of such an element is a Singer cycle. So the statements about $C_0$ are statements about all cyclic subgroups of this order.
+
+\paragraph{What is and is not claimed.} Theorem~\ref{thm:singer} is not new. Theorems~\ref{thm:structure} and~\ref{thm:main} are proved in full below;
+Theorem~\ref{thm:comp} rests on a computation; Conjecture~\ref{conj} is open. No class outside the known ones appears: for the groups
+considered here the census is negative. Further classes with parameter $(q^2+1)/2$ are constructed in \cite{GMP18,CP19a,CP19b}; by Theorem~\ref{thm:comp}, for $q<2000$ a class with this parameter
+that is neither a Bruen--Drudge class nor the complement of one admits no cyclic group of order $(q^2+1)/2$. The whole note is a draft produced in one session and has not been read by an expert.
+
+\section{Preliminaries}\label{sec:prel}
+Throughout, $\cL$ is a Cameron--Liebler line class with parameter $x$, and $M$ is the point--line incidence matrix.
+
+\paragraph{(P1) Weights.} $MM^{\!\top}=(q^2+q)I+J$ is invertible, so there is a unique rational function $c$ on points with $M^{\!\top}c=\chi_\cL$:
+$\sum_{P\in\ell}c(P)\in\{0,1\}$ for every line $\ell$, with value $1$ exactly on $\cL$. If $n_P$ is the number of lines of $\cL$ through $P$, then
+$c(P)=(n_P-x)/(q^2+q)$ and $\sum_Pc(P)=x$. By uniqueness, $c$ is constant on the point orbits of every collineation group stabilising $\cL$, and for a
+collineation $g$ the class $\cL^{g}$ has weights $c\circ g^{-1}$.
+
+\paragraph{(P2) Residue.} For an incident point--plane pair $(P,\pi)$, $n_P+m_\pi=x+(q+1)\,|\{\ell\in\cL:P\in\ell\subset\pi\}|$, where $m_\pi$ is the
+number of lines of $\cL$ in $\pi$ \cite{Pe91}. As any two points lie in a common plane, all $n_P$ are congruent modulo $q+1$, say to $\rho$.
+Put $k_P=(n_P-\rho)/(q+1)\in\Z$. Then $q\,c(P)=k_P-(x-\rho)/(q+1)$ and, for every line $\ell$,
+\begin{equation}\label{eq:k}\sum_{P\in\ell}k_P=x-\rho+q\,\chi_\cL(\ell).\end{equation}
+
+\paragraph{(P3) Bruen--Drudge.} Let $Q$ be an elliptic quadric with form $F$, $q$ odd. On a secant line $\eta(F)$ takes each of the values $\pm1$ at
+$(q-1)/2$ points, on an external line at $(q+1)/2$ points, and on a tangent line it is constant on the $q$ points off $Q$. Hence
+\begin{equation}\label{eq:bd}M^{\!\top}\big(\tfrac1q\,\eta\circ F\big)=\chi_{T^+(Q)}-\chi_{T^-(Q)},\qquad M^{\!\top}\mathbf 1_Q=2\chi_{\Sec(Q)}+\chi_{\Tan(Q)} .\end{equation}
+
+\paragraph{(P4) Radon inversion.} A function on $\AG(2,q)$ whose sum over every line is $0$ vanishes identically: its value at $v$ is
+$\frac1q\big(\sum_{\ell\ni v}\sum_{\ell}f-\sum_{\AG(2,q)}f\big)$.
+
+\paragraph{(P5) Character sums.} For $\alpha,\beta\in F$, $\beta\neq0$: $\sum_{\mu\in F}\eta(\alpha+\mu\beta)=0$; if also $\alpha\ne0$:
+$\sum_{\mu\in F}\eta(\alpha+\mu^2\beta)=-\eta(\beta)$ and $\sum_{\mu\in F^*}\eta(\mu)\eta(\alpha+\mu\beta)=-\eta(\beta)$.
+A product of two independent linear forms on $F^2$ takes non-zero square values at exactly $(q-1)/2$ points of $\PG(1,q)$.
+
+\section{Subgroups of a Singer cycle: proof of Theorem~\ref{thm:singer}}\label{sec:singer}
+\begin{lemma}[{\cite[Theorem 6.5]{Bcoll}}]\label{lem:kernel}
+Let $g$ stabilise $\cL$ and fix every line of a line spread $\Sigma'$, and let $r$ be a prime dividing $q+1$ and the length of every
+$\langle g\rangle$-orbit on points. Then $x\in\{0,q^2+1\}$.
+\end{lemma}
+\begin{proof} For $\ell\in\Sigma'$ the left side of \eqref{eq:k} is a sum over $\langle g\rangle$-orbits of length divisible by $r$, on which $k$ is constant; so
+$q\chi_\cL(\ell)\equiv\rho-x$, that is $\chi_\cL(\ell)\equiv x-\rho \pmod r$. Thus all lines of $\Sigma'$ are in $\cL$ or none is, and $x=|\cL\cap\Sigma'|$.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:singer}] (a) $H$ contains an element $g$ of prime order $r\mid q+1$; as $S$ is cyclic, $g\in K_0$. It fixes every line of
+$\Sigma$ and no point, so Lemma~\ref{lem:kernel} applies. (b) Now $H\cap K_0=1$. $S$ is transitive on $\Sigma$ with kernel $K_0$, so $H$ acts
+semiregularly on $\Sigma$, and $x=|\cL\cap\Sigma|$ is a multiple of $|H|$. The remaining statements follow: $\gcd(q^2+1,q+1)$ is $1$ for $q$ even and $2$ for $q$ odd, so
+in case (b) $H\le C$ for $q$ even and $H\le C_0$ for $q$ odd; and a multiple $x$ of $q^2+1$ $($resp.\ of $(q^2+1)/2)$ with $0<x<q^2+1$ does not exist $($resp.\ is $(q^2+1)/2)$.\end{proof}
+
+\section{The model for $C_0$}\label{sec:model}
+From now on $q$ is odd, $\eta$ is the quadratic character of $F$, $\eta_0\in F$ is a fixed non-square, and $\nu=\N_{K/L}$, $\nu(v)=v^{q^2+1}$.
+The group $C_0$ is the image of $\{u\in K^*:\nu(u)\in (F^{*})^2\}$, and $\sigma$ is induced by multiplication with an element
+$a_0\in L$, $a_0^2=\eta_0$. A \emph{ray} is an element of $G=L^*/(F^*)^2$ (a cyclic group of order $2(q+1)$); each direction consists of two rays $[z]$, $[\eta_0z]$.
+We say that the point $\langle v\rangle$ \emph{lies on} the ray $[\nu(v)]$ and on the direction $\langle\nu(v)\rangle$. The $C_0$-orbit of a point is determined by its ray, and this gives a bijection between point orbits of $C_0$ and rays, each orbit having
+$(q^2+1)/2$ points; $\sigma$ acts on rays as $[z]\mapsto[\eta_0z]$, and the quadric $Q_d\in\cQ$ of a direction $d$ is the union of the two orbits whose rays lie on $d$.
+Let $S_0$ (resp.\ $S_1$) be the set of the $q+1$ rays $[z]$ with $z$ a square (resp.\ non-square) of $L$, i.e.\ lying on directions of $P_0$ (resp.\ $P_1$).
+For a direction $d$ fix a linear form $a_d\colon L\to F$ with kernel $d$; $F_d=a_d\circ\nu$ is a quadratic form of $Q_d$.
+
+Fix $\epsilon\in K$ with $\epsilon^{q^2-1}=-1$; then $e=\epsilon^2$ is a non-square of $L$, $K=L\oplus\epsilon L$, and
+\begin{equation}\label{eq:nu}\nu(l+\epsilon l')=l^2-e\,l'^2\qquad(l,l'\in L).\end{equation}
+The lines $a=\PG(L)$ and $a'=\PG(\epsilon L)$ belong to $\Sigma$. The points of $a$ lie on the $q+1$ different rays of $S_0$, those of $a'$ on the rays of $S_1$.
+\begin{lemma}\label{lem:transversal}
+Let $l,l'\in L^*$, $s=l^2$, $t=-e\,l'^2$. The line $\ell(s,t)$ through $\langle l\rangle\in a$ and $\langle\epsilon l'\rangle\in a'$ has one point on the ray $[s]$, one on $[t]$,
+and two on each of the rays $[s+\mu t]$, $\mu$ a non-zero square of $F$. Every pair of rays $([s],[t])\in S_0\times S_1$ occurs.
+The lines $\ell(s,t)$ with $[s]$ on a direction $d\in P_0$ are the tangent lines of $Q_d$ at the two points of $a\cap Q_d$.
+\end{lemma}
+\begin{proof} The other points are $\langle l+\lambda\epsilon l'\rangle$, $\lambda\in F^*$, with $\nu=s+\lambda^2t$ by \eqref{eq:nu}. As $s/t$ is a non-square of $L$, $s+\lambda^2t\notin Fs$,
+so the line meets $Q_d$ only in $\langle l\rangle$; there are $q+1$ such lines through $\langle l\rangle$.\end{proof}
+Let $\cL$ be as in Theorem~\ref{thm:structure}. By Theorem~\ref{thm:singer}, $x=(q^2+1)/2$. By (P1) the weights are $c(\langle v\rangle)=\frac1q\,u([\nu(v)])$ for a
+function $u$ on rays, and $\sum_{r\in G}u(r)=q$. We also regard $u$ as a function on $L\setminus\{0\}$, constant on rays, and put
+$u^{\pm}(z)=u(z)\pm u(\eta_0z)$; $w=u^+$ is a function on directions with $\sum_{d}w(d)=q$. By (P2), $u=k-\kappa$ with $k$ integer valued on rays and $\kappa=(x-\rho)/(q+1)$.
+For $([s],[t])\in S_0\times S_1$ let $\chi(s,t)=\chi_\cL(\ell(s,t))$. By Lemma~\ref{lem:transversal},
+\begin{equation}\label{eq:E}u(s)+u(t)+2\!\!\sum_{\mu\in (F^*)^2}\!\!u(s+\mu t)=q\,\chi(s,t).\end{equation}
+
+\section{Proof of Theorem~\ref{thm:structure}}\label{sec:proof}
+Let $\varphi=k \bmod 2$, a function on rays, and let $O$ be the set of directions $d$ whose two rays have the same value of $\varphi$.
+\begin{lemma}\label{lem:four}
+{\rm(i)} $\chi(s,t)\equiv\varphi(s)+\varphi(t)+c_0\pmod 2$ for a constant $c_0$.
+{\rm(ii)} Of the four lines $\ell(s,t)$, $\ell(s,\eta_0t)$, $\ell(\eta_0s,t)$, $\ell(\eta_0s,\eta_0t)$ exactly two belong to $\cL$.
+{\rm(iii)} $O\subseteq P_0$ or $O\subseteq P_1$.
+\end{lemma}
+\begin{proof} (i) is \eqref{eq:k} for $\ell(s,t)$ read modulo $2$, by Lemma~\ref{lem:transversal}. (ii) Every ray other than $[s],[\eta_0s],[t],[\eta_0t]$ is $[\pm(s+\mu t)]$
+with a unique $\mu\in F^*$ and a unique ``sign'' ($1$ or $\eta_0$), and the four lines take the four combinations of the square class of $\mu$ and the sign; the four special rays
+occur once on two lines each. So the four equations \eqref{eq:E} add up to $2\sum_Gu=2q$. (iii) If the directions of $s$ and of $t$ were both in $O$, the four lines
+would have the same $\chi$ by (i), contradicting (ii).\end{proof}
+\begin{lemma}\label{lem:affine}
+For $([s],[t])\in S_0\times S_1$, with $d=\langle s\rangle$:\quad
+$2\sum_{\mu\in F}u(t+\mu s)+w(d)=q\big(\chi(s,t)+\chi(\eta_0s,t)\big)$, and the same with the roles of $s$ and $t$ exchanged.
+The sum of $u$ over an affine line of $L$ not through $0$ depends only on its direction $d$ and on $\eta(a_d)$ on the line.
+\end{lemma}
+\begin{proof} Add \eqref{eq:E} for $(s,t)$ and $(\eta_0s,t)$: the rays $[s+\mu t]$ and $[\eta_0s+\mu t]$, $\mu\in(F^*)^2$, are the rays of $t+\mu' s$, $\mu'\in F^*$.
+The second statement holds because $u$ is constant on rays and multiplication by squares of $F$ permutes the lines parallel to $d$ on one side.\end{proof}
+\begin{lemma}\label{lem:half}
+Let $o\in O\cap P_0$ and let $[s]$ be a ray on $o$. There is a sign $\varepsilon_o$ such that $\chi(s,t)=1$ if and only if $\eta(a_o(t))=\varepsilon_o$, for all $[t]\in S_1$.
+The same holds with $P_0,S_1$ replaced by $P_1,S_0$.
+\end{lemma}
+\begin{proof} As $o\in O$, Lemma~\ref{lem:four}(i) gives $\chi(s,t)=\chi(\eta_0s,t)$, so by Lemma~\ref{lem:affine} the affine line $t+Fs$ has $u$-sum $q\chi(s,t)-w(o)/2$;
+every affine line parallel to $o$ contains a non-square $t$ of $L$, so this defines $\chi$ for each of the $q-1$ such lines not through $0$, depending only on the side.
+Summing over these lines gives $\frac{q-1}2(q-w(o))$, the sum of $u$ over the vectors off $o$; so exactly $(q-1)/2$ of the lines have $\chi=1$: those on one side.\end{proof}
+\begin{lemma}\label{lem:one}
+$|O|=1$.
+\end{lemma}
+\begin{proof} Suppose $o\neq o'$ are in $O$; by Lemma~\ref{lem:four}(iii) we may assume both lie in $P_0$. With rays $[s]$ on $o$ and $[s']$ on $o'$, Lemmas~\ref{lem:four}(i) and~\ref{lem:half} show
+that $[\eta(a_o(t))=\varepsilon_o]+[\eta(a_{o'}(t))=\varepsilon_{o'}]\equiv\varphi(s)+\varphi(s')$ for all $[t]\in S_1$; so $\eta(a_oa_{o'})$ is constant on the $(q+1)/2$ directions of $P_1$,
+contradicting (P5). Suppose $O=\emptyset$. Then $\chi(s,t)+\chi(\eta_0s,t)=1=\chi(s,t)+\chi(s,\eta_0t)$ for all $s,t$, and by Lemma~\ref{lem:affine} every affine line not through $0$ with direction $d$ has
+$u$-sum $(q-w(d))/2$. So $u^-$, extended by $u^-(0)=0$, has sum $0$ on every line of $\AG(2,q)=L$ (on lines through $0$ because $u^-(\eta_0z)=-u^-(z)$), and $u^-=0$ by (P4).
+Then $c\circ\sigma=c$, $\cL$ is stabilised by $\langle C_0,\sigma\rangle=C$, and $x\in\{0,q^2+1\}$ by Theorem~\ref{thm:singer}, a contradiction.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:structure}] Let $O=\{o\}$; exchanging the roles of $a$ and $a'$ if necessary, $o\in P_0$. For a direction $d\ne o$, the argument in the proof of Lemma~\ref{lem:one}
+shows that $u^-$ has sum $0$ on every affine line with direction $d$. For a line $t+Fs$ with $[s]$ on $o$, Lemmas~\ref{lem:affine} and~\ref{lem:half} give the $u$-sum $q[\eta(a_o(t))=\varepsilon_o]-w(o)/2$, so the $u^-$-sum is
+$q\,\varepsilon_o\eta(a_o(t))$. By (P5) the function $z\mapsto\varepsilon_o\eta(a_o(z))$ has the same line sums, so by (P4)
+\begin{equation}\label{eq:uminus}u^-(z)=\varepsilon_o\,\eta(a_o(z))\qquad(z\in L^*).\end{equation}
+This is (a) with $Q=Q_o$, $F=F_o=a_o\circ\nu$, $\varepsilon=\varepsilon_o$. By (P1) and \eqref{eq:bd}, $\chi_\cL-\chi_{\cL^\sigma}=M^{\!\top}(c-c\circ\sigma)=\varepsilon(\chi_{T^+(Q)}-\chi_{T^-(Q)})$, which is (b).
+$Q$ is unique by (b).\end{proof}
+
+\section{The linear system and the proof of Theorem~\ref{thm:main}}\label{sec:lin}
+Keep the notation of the last proof: $O=\{o\}\subseteq P_0$, $u^-$ given by \eqref{eq:uminus}, $w=u^+$.
+\begin{proposition}\label{prop:lin}
+There is a function $\vartheta\colon P_0\setminus\{o\}\to\{\pm1\}$ such that, for all $[t]\in S_1$,
+\[ \langle w,h_{s,t}\rangle=0\ \text{ if $[s]$ lies on $o$},\qquad \langle w-q\,\vartheta(A)\,\delta_o,\;h_{s,t}\rangle=0\ \text{ if $[s]$ lies on $A\in P_0\setminus\{o\}$}. \]
+Here $\langle f,g\rangle=\sum_{d\in P(L)}f(d)g(d)$ and $\delta_o$ is the indicator of $o$.
+\end{proposition}
+\begin{proof} Subtract \eqref{eq:E} for $(s,\eta_0t)$ from \eqref{eq:E} for $(s,t)$ and write $u=(w+u^-)/2$:
+\[ u^-(t)+\sum_{\mu\in F^*}\eta(\mu)\big(w(\langle s+\mu t\rangle)+u^-(s+\mu t)\big)=q\big(\chi(s,t)-\chi(s,\eta_0t)\big). \]
+By \eqref{eq:uminus} and (P5), $\sum_{\mu\ne0}\eta(\mu)u^-(s+\mu t)$ equals $-u^-(t)$ if $a_o(s)\neq0$ and $(q-1)u^-(t)$ if $a_o(s)=0$. If $[s]$ lies on $o$, Lemma~\ref{lem:half} gives
+$\chi(s,t)-\chi(s,\eta_0t)=\varepsilon_o\eta(a_o(t))=u^-(t)$, and the first claim follows. Let $[s]$ lie on $A\neq o$ and fix a ray $[s_0]$ on $o$. By Lemmas~\ref{lem:four}(i) and~\ref{lem:half},
+$\chi(s,t)=1$ if and only if $\eta(a_o(t))=\varepsilon_o\varsigma(s)$, where $\varsigma(s)=(-1)^{\varphi(s)+\varphi(s_0)}$; so $\chi(s,t)-\chi(s,\eta_0t)=\varepsilon_o\varsigma(s)\eta(a_o(t))$.
+The direction $o$ is $\langle s+\mu_ot\rangle$ with $\mu_o=-a_o(s)/a_o(t)$, so $h_{s,t}(o)=\eta(-a_o(s)a_o(t))$ and the right side is $q\,\vartheta\,h_{s,t}(o)$ with
+$\vartheta=\varepsilon_o\varsigma(s)\eta(-a_o(s))$. This does not change when $s$ is replaced by $\eta_0s$ (both $\varsigma$ and $\eta(a_o(s))$ change sign, as $A\notin O$), so $\vartheta=\vartheta(A)$.\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}] The classes $\BD^\pm(Q)$, $Q\in\cQ$, are stabilised by $C_0$, since $C_0$ maps every point to a point on the same ray and so preserves $Q$ and $\eta\circ F$; so are their complements, and these $4(q+1)$ classes are different.
+Conversely let $\cL$ be stabilised by $C_0$ with $0<x<q^2+1$ and use the notation above. By $\mathsf S(q)$ there is $A\in P_0\setminus\{o\}$ such that $\{o,A\}$ is spanning; let $\vartheta=\vartheta(A)$. By Proposition~\ref{prop:lin},
+$w-q\vartheta\delta_o$ is orthogonal to $V_o$ (as $h_{s,t}(o)=0$ for $[s]$ on $o$) and to $V_A$, hence to $\St$; so it is constant, and as $\sum w=q$:
+\[ w=q\,\delta_o\ \ (\vartheta=1)\qquad\text{or}\qquad w=\tfrac{2q}{q+1}-q\,\delta_o\ \ (\vartheta=-1). \]
+Since $c+c\circ\sigma=\frac1q\,w$ (as a function of the quadric through the point), \eqref{eq:bd} gives $\chi_\cL+\chi_{\cL^\sigma}=2\chi_{\Sec(Q)}+\chi_{\Tan(Q)}$ in the first case and
+$2\chi_{\Ext(Q)}+\chi_{\Tan(Q)}$ in the second. With Theorem~\ref{thm:structure}(b): $\cL=\Sec(Q)\cup T^{\varepsilon}(Q)=\BD^{\varepsilon}(Q)$, or $\cL=\Ext(Q)\cup T^{\varepsilon}(Q)$, the complement of $\BD^{-\varepsilon}(Q)$.\end{proof}
+\begin{remark}\label{rem:elliptic}
+In a coordinate $c\in F\cup\{\infty\}$ on $P(L)$ with $A=\infty$ one has $h_{A,B}(c)=\pm\eta(c-B)$, so $V_A$ is spanned by $(q+1)/2$ rows of the Jacobsthal matrix and has dimension $(q+1)/2$; thus $V_A\cap V_{A'}\ne0$, and $\{A,A'\}$ is spanning
+if and only if this intersection is a line. Eliminating one of the two families leads to the matrix of the sums $\sum_{c\in F}\eta\big((c-B)(c-a')(c-B')\big)$, $B\in P_1$, $B'\in P_0$, where $a'$ is the coordinate of $A'$.
+\end{remark}
+\begin{remark}\label{rem:without}
+The proof uses, apart from Theorem~\ref{thm:singer}, only the lines $\ell(s,t)$ of Lemma~\ref{lem:transversal}, i.e.\ the tangent lines of the quadrics of $\cQ$ at the points of $a\cup a'$, and the equation $\sum_Gu=q$.
+\end{remark}
+
+\section{Computations}\label{sec:comp}
+All programs are in the supplement; \texttt{README.md} lists them and \texttt{run\_check.sh} repeats the quick ones.
+\begin{itemize}
+\item \textbf{Spanning condition} (\texttt{spanning.c}; independent Python version \texttt{spanning.py} for $q\le31$). Directions are $g^i$, $i=0,\dots,q$, for a generator $g$ of $L$; $P_0$ is the set of even $i$.
+The rotations $i\mapsto i+2$ preserve $P_0$, $P_1$ and the family of the $h_{A,B}$, so it suffices to test the pairs $(0,A')$. For each of them the rank of the $q+1$ vectors is computed modulo the prime $2147483629$; a rank $q$ modulo a prime
+proves rank $q$ over $\Q$, and $q$ is also the upper bound. For each of the $323$ odd prime powers $q<2000$ the pair $(0,2)$ has rank $q$ (\texttt{logs/spanning\_first\_pair.log}, \texttt{logs/spanning\_first\_pair\_2000.log}); this proves $\mathsf S(q)$.
+For the $80$ odd prime powers $q\le 349$ all pairs $(0,A')$ were tested: rank $q$ for all of them, except for the pairs with $A'\in\{\pm30,\pm50\}$ for $q=169$ and
+$A'\in\{\pm30,\pm70\}$ for $q=289$, where the rank is $q-1$ modulo this prime and modulo $2147483647$ (and, for $q=169$, modulo $1000003$); we did not compute the rank over $\Q$ for these eight pairs, so they are ``possibly not spanning''.
+Logs: \texttt{logs/spanning.log}, \texttt{logs/spanning\_details.log}, \texttt{logs/spanning\_second\_prime.log}.
+\item \textbf{Exhaustive enumeration} (\texttt{census.py}, \texttt{pgm.py}; solver CP-SAT of OR-tools, without certificates). Points of $\PG(3,q)$ are taken as $\Z/(q+1)(q^2+1)$, lines as translates of $q+1$ base lines; the unknowns are the integers $k$ on the $2(q+1)$ orbits,
+with one equation \eqref{eq:k} per pattern of a line; every residue $\rho$ allowed by the modular equality of \cite{GM14} is searched, and the search is normalised by the rotations (which permute the orbits cyclically). All solutions were listed for
+$q\le 27$: exactly the Bruen--Drudge classes and their complements ($q+2$ normalised solutions). Without the normalisation the full lists of $4(q+1)$ solutions were obtained for $q\le19$, and without the modular filter for $q\le 11$.
+For $q=29$ the run was cut off by a restart of the machine.
+\item \textbf{Smaller systems} (\texttt{parts.py}, \texttt{relaxed.py}). The lines $\ell(s,t)$ of Lemma~\ref{lem:transversal} and the spread lines alone already force the same solutions ($q\le27$); so do the lines $\ell(s,t)$ alone with $k$ allowed in $[-q,2q]$ and every residue
+($q\le9$), as the proof predicts. The lines tangent to no quadric of $\cQ$ (with the spread lines) leave $12579$ normalised solutions already for $q=5$.
+\item \textbf{The statements on the examples} (\texttt{bd\_check.py}). For $q\le11$ and each of the $4(q+1)$ classes found by the enumeration, the functions $u$, $u^-$, $w$ were computed from the solution and
+\eqref{eq:uminus}, Lemma~\ref{lem:half} (with the same sign) and the two possible forms of $w$ in the proof of Theorem~\ref{thm:main} were confirmed; each form occurs $2(q+1)$ times.
+\item \textbf{Identities} (\texttt{identities.py}, \texttt{structure\_check.py}): Lemma~\ref{lem:transversal}, Lemma~\ref{lem:four}(ii), Lemma~\ref{lem:affine}, the displayed identity in the proof of Proposition~\ref{prop:lin} and the sums of (P5) were tested in the model of $\PG(3,q)$ with random integer functions $u$, for $q\le13$.
+\item \textbf{Other subgroups.} The group $C$ gives no solution for odd $q\le49$, in agreement with Theorem~\ref{thm:singer} (\texttt{logs/full.log}). For the subgroup of order $13$ of $S$ in $\PG(3,8)$ there is no solution (\texttt{logs/small.log}).
+For the subgroups of order $5$ in $\PG(3,7)$ and $\PG(3,8)$ the searches were not completed in this session (for $q=7$: no solution for $x=5,10$; $x=15,20$ fail the modular equality; $x=25$ not finished).
+\end{itemize}
+
+\section{Search record}\label{sec:search}
+Searched on 27 December 2026 for: classes invariant under a subgroup of a Singer cycle, a cyclic group of order $q^2+1$ or $(q^2+1)/2$, and characterisations of the Bruen--Drudge classes.
+\begin{center}\small\begin{tabular}{p{1.5cm}p{7.3cm}p{1.5cm}p{3.6cm}}
+\toprule source & queries & records & relevant\\ \midrule
+OpenAlex & title/abstract ``Cameron-Liebler'' since 2024; search with Singer cycle, cyclic group, elliptic quadric; works citing \cite{BD99} & 23; 2; 66 & \cite{Bcoll} (Theorem~\ref{thm:singer}); \cite{CP19a,CP19b}\\
+arXiv & two web searches restricted to arxiv.org; \cite{Ro13} read for the groups used & about 15 & none for these groups\\
+GitHub & web search restricted to github.com (no linked account for code search) & 10 & none (only the author's repositories)\\
+Mathlib & commit \texttt{d7415179} (26 Dec 2026), seven terms & -- & no file\\
+Zenodo & web search restricted to zenodo.org; OpenAlex index of Zenodo & 10 & \cite{Bcoll} only\\ \bottomrule\end{tabular}\end{center}
+Not checked: Zenodo's own search page (no browser was connected in this session); Drudge's thesis, which according to its abstract contains a uniqueness statement in a related setting (the file could not be retrieved); Rodgers' thesis; talks and unpublished computations.
+The statements of Theorems~\ref{thm:structure}--\ref{thm:comp} were \emph{not found} in the sources checked; this is not a claim that they are new. The most useful next step is to ask an expert whether the characterisation is known, and whether $\mathsf S(q)$ can be proved.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bcoll} J. Bald, Collineations of Cameron--Liebler line classes of $\PG(3,q)$, with a Lean 4 arithmetic core, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25496740}{doi:10.5281/zenodo.25496740}.
+\bibitem{BD99} A. A. Bruen, K. Drudge, The construction of Cameron--Liebler line classes in $\PG(3,q)$, Finite Fields Appl. 5 (1999), 35--45.
+\bibitem{CL82} P. J. Cameron, R. A. Liebler, Tactical decompositions and orbits of projective groups, Linear Algebra Appl. 46 (1982), 91--102.
+\bibitem{CP19a} A. Cossidente, F. Pavese, New Cameron--Liebler line classes with parameter $(q^2+1)/2$, J. Algebraic Combin. 49 (2019), 193--208.
+\bibitem{CP19b} A. Cossidente, F. Pavese, Cameron--Liebler line classes of $\PG(3,q)$ admitting $\mathrm{PGL}(2,q)$, J. Combin. Theory Ser. A 167 (2019), 104--120.
+\bibitem{DDMR16} J. De Beule, J. Demeyer, K. Metsch, M. Rodgers, A new family of tight sets in $Q^+(5,q)$, Des. Codes Cryptogr. 78 (2016), 655--678.
+\bibitem{Eb85} G. L. Ebert, Partitioning projective geometries into caps, Canad. J. Math. 37 (1985), 1163--1175.
+\bibitem{FMX15} T. Feng, K. Momihara, Q. Xiang, Cameron--Liebler line classes with parameter $x=(q^2-1)/2$, J. Combin. Theory Ser. A 133 (2015), 307--338.
+\bibitem{FMRXZ21} T. Feng, K. Momihara, M. Rodgers, Q. Xiang, H. Zou, Cameron--Liebler line classes with parameter $x=(q+1)^2/3$, Adv. Math. 385 (2021), 107780.
+\bibitem{GMP18} A. L. Gavrilyuk, I. Matkin, T. Penttila, Derivation of Cameron--Liebler line classes, Des. Codes Cryptogr. 86 (2018), 231--236.
+\bibitem{GM14} A. L. Gavrilyuk, K. Metsch, A modular equality for Cameron--Liebler line classes, J. Combin. Theory Ser. A 127 (2014), 224--242.
+\bibitem{Pe91} T. Penttila, Cameron--Liebler line classes in $\PG(3,q)$, Geom. Dedicata 37 (1991), 245--252.
+\bibitem{Ro13} M. Rodgers, Cameron--Liebler line classes, Des. Codes Cryptogr. 68 (2013), 33--37; arXiv:2006.16352.
+\end{thebibliography}
+\end{document}

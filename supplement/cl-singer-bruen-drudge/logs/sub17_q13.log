@@ -1,0 +1,5 @@
+q=13 |H|=17 N=140: 1830 line patterns, x = multiple of 17  (setup 0s)  [k_0 = max]
+   x=17: INFEASIBLE, 0 solutions (74s)
+   x=34: INFEASIBLE, 0 solutions (367s)
+   x=51: excluded by the modular equality
+   x=68: excluded by the modular equality

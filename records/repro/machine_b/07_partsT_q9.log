@@ -1,0 +1,3 @@
+q=9 part T: patterns {'T': 100, 'Y': 42}, used 100; OPTIMAL; 11 solutions with k_0 = max; 2 value distributions (3s)
+      9 x {5: 2, 45: 9, 55: 9}
+      2 x {36: 9, 46: 9, 86: 2}

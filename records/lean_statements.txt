@@ -1,0 +1,660 @@
+-- BD.sum_eta_affine  [lean/BD/CharSums.lean:24]
+theorem sum_eta_affine (hF : ringChar F ≠ 2) (α β : F) (hβ : β ≠ 0) :
+    ∑ μ : F, η (α + μ * β) = 0 := by
+
+-- BD.sum_eta_mul_affine  [lean/BD/CharSums.lean:52]
+theorem sum_eta_mul_affine (hF : ringChar F ≠ 2) (α β : F) (hα : α ≠ 0) :
+    ∑ μ : F, η μ * η (α + μ * β) = - η β := by
+
+-- BD.sum_eta_sq_sub  [lean/BD/CharSums.lean:70]
+theorem sum_eta_sq_sub (hF : ringChar F ≠ 2) (D : F) (hD : D ≠ 0) :
+    ∑ y : F, η (y ^ 2 - D) = -1 := by
+
+-- BD.sum_eta_binary  [lean/BD/CharSums.lean:128]
+theorem sum_eta_binary (hF : ringChar F ≠ 2) (a b c : F) (hdisc : b ^ 2 - 4 * a * c ≠ 0) :
+    ∑ x : F, ∑ y : F, η (a * x ^ 2 + b * x * y + c * y ^ 2) = 0 := by
+
+-- BD.sum_eta_quadratic  [lean/BD/CharSums.lean:208]
+theorem sum_eta_quadratic (hF : ringChar F ≠ 2) (A B C : F) (hA : A ≠ 0)
+    (hΔ : B ^ 2 - 4 * A * C ≠ 0) : ∑ μ : F, η (A * μ ^ 2 + B * μ + C) = - η A := by
+
+-- BD.card_binary_zeros  [lean/BD/CharSums.lean:254]
+theorem card_binary_zeros (hF : ringChar F ≠ 2) (a b c : F) (hnz : a ≠ 0 ∨ b ≠ 0 ∨ c ≠ 0) :
+    ((univ.filter fun p : F × F => a * p.1 ^ 2 + b * p.1 * p.2 + c * p.2 ^ 2 = 0).card : ℤ)
+      = 1 + (Fintype.card F - 1) * (1 + η (b ^ 2 - 4 * a * c)) := by
+
+-- BD.card_ptsOn_line  [lean/BD/Quadric.lean:147]
+theorem card_ptsOn_line (W : Submodule F V) (hW : Module.finrank F W = 2) :
+    (ptsOn W).card = Fintype.card F + 1 := by
+
+-- BD.line_types  [lean/BD/Quadric.lean:201]
+theorem line_types (hF : ringChar F ≠ 2) (W : Submodule F V) (hW : Module.finrank F W = 2)
+    (hns : ∃ v ∈ W, Φ v ≠ 0) :
+    ((singOn Φ W).card = 2 ∧ etaSum Φ W = 0) ∨ ((singOn Φ W).card = 0 ∧ etaSum Φ W = 0) ∨
+      ((singOn Φ W).card = 1 ∧ ∃ θ : ℤ, (θ = 1 ∨ θ = -1) ∧
+        ∀ P ∈ ptsOn W, Φ P.rep ≠ 0 → η (Φ P.rep) = θ) := by
+
+-- BD.refl_isometry  [lean/BD/Orthogonal.lean:67]
+theorem refl_isometry (v : V) (hv : Φ v ≠ 0) : IsIsometry Φ (refl Φ v hv) := by
+
+-- BD.exists_isometry_singular  [lean/BD/Orthogonal.lean:80]
+theorem exists_isometry_singular (p r : V) (hp : Φ p = 0) (hr : Φ r = 0)
+    (hpr : QuadraticMap.polar Φ p r ≠ 0) : ∃ g : V ≃ₗ[F] V, IsIsometry Φ g ∧ g p = r := by
+
+-- BD.exists_isometry_of_eq  [lean/BD/Orthogonal.lean:92]
+theorem exists_isometry_of_eq (hF : ringChar F ≠ 2) (v w : V) (hvw : Φ v = Φ w) (hv : Φ v ≠ 0) :
+    ∃ g : V ≃ₗ[F] V, IsIsometry Φ g ∧ g v = w := by
+
+-- BD.polar_ne_zero_of_noLine  [lean/BD/Orthogonal.lean:124]
+theorem polar_ne_zero_of_noLine (hΦ : NoLine Φ) (P R : ℙ F V) (hPR : P ≠ R)
+    (hP : Φ P.rep = 0) (hR : Φ R.rep = 0) : QuadraticMap.polar Φ P.rep R.rep ≠ 0 := by
+
+-- BD.isometry_orbits  [lean/BD/Orthogonal.lean:158]
+theorem isometry_orbits (hF : ringChar F ≠ 2) (hΦ : NoLine Φ) (P R : ℙ F V) :
+    (∃ g : V ≃ₗ[F] V, IsIsometry Φ g ∧ pmap g P = R) ↔
+      ((Φ P.rep = 0 ∧ Φ R.rep = 0) ∨
+        (Φ P.rep ≠ 0 ∧ Φ R.rep ≠ 0 ∧ η (Φ P.rep) = η (Φ R.rep))) := by
+
+-- BD.tangentCount_const  [lean/BD/Orthogonal.lean:280]
+theorem tangentCount_const (hF : ringChar F ≠ 2) (hΦ : NoLine Φ) (ε : ℤ) (P R : ℙ F V)
+    (hP : Φ P.rep = 0) (hR : Φ R.rep = 0) : tangentCount Φ ε P = tangentCount Φ ε R := by
+
+-- BD.isCLClass_compl  [lean/BD/BruenDrudge.lean:39]
+theorem isCLClass_compl {L : Set (Submodule F V)} (h : IsCLClass L) : IsCLClass Lᶜ := by
+
+-- BD.bd_isCLClass  [lean/BD/BruenDrudge.lean:143]
+theorem bd_isCLClass (hF : ringChar F ≠ 2) (hΦ : NoLine Φ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    IsCLClass (bdSet Φ ε) :=
+
+-- BD.bd_compl_isCLClass  [lean/BD/BruenDrudge.lean:180]
+theorem bd_compl_isCLClass (hF : ringChar F ≠ 2) (hΦ : NoLine Φ) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    IsCLClass (bdComplSet Φ ε) := by
+
+-- BD.bdSet_map_iff  [lean/BD/Similitude.lean:106]
+theorem bdSet_map_iff {g : V ≃ₗ[F] V} (hg : IsSqSimilitude (Φ := Φ) g) (ε : ℤ)
+
+-- BD.radon_identity  [lean/BD/BruenDrudge.lean:194]
+theorem radon_identity (f : F × F → ℚ) (v : F × F) :
+    ∑ d : ℙ F (F × F), ∑ t : F, f (v + t • d.rep) = Fintype.card F * f v + ∑ w, f w := by
+
+-- BD.radon_inversion  [lean/BD/BruenDrudge.lean:229]
+theorem radon_inversion (f : F × F → ℚ)
+    (hf : ∀ v d : F × F, d ≠ 0 → ∑ t : F, f (v + t • d) = 0) : ∀ v, f v = 0 := by
+
+-- BD.weights_unique  [lean/BD/Weights.lean:78]
+theorem weights_unique (hN : Fintype.card F + 1 < Fintype.card (ℙ F V)) (d : ℙ F V → ℚ)
+    (hd : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, d P = 0) : d = 0 := by
+
+-- BD.clWeight_invariant  [lean/BD/Weights.lean:144]
+theorem clWeight_invariant (hN : Fintype.card F + 1 < Fintype.card (ℙ F V)) (L : Set (Submodule F V))
+    (c : ℙ F V → ℚ)
+    (hc : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ L then 1 else 0)
+    (g : V ≃ₗ[F] V) (hg : ∀ W : Submodule F V, W.map (g : V →ₗ[F] V) ∈ L ↔ W ∈ L) :
+    ∀ P, c (pmap g P) = c P := by
+
+-- BD.weight_formula  [lean/BD/Residue.lean:178]
+theorem weight_formula (h4 : Module.finrank F V = 4) (L : Set (Submodule F V)) (c : ℙ F V → ℚ)
+    (hc : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ L then 1 else 0)
+    (P : ℙ F V) :
+    (((linesThroughIn ⊤ P).filter (· ∈ L)).card : ℚ)
+      = ((Fintype.card F : ℚ) ^ 2 + Fintype.card F) * c P + ∑ Q : ℙ F V, c Q := by
+
+-- BD.lines_in_plane  [lean/BD/Residue.lean:218]
+theorem lines_in_plane (L : Set (Submodule F V)) (c : ℙ F V → ℚ)
+    (hc : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ L then 1 else 0)
+    (π : Submodule F V) (hπ : Module.finrank F π = 3) :
+    (((linesIn π).filter (· ∈ L)).card : ℚ) = ((Fintype.card F : ℚ) + 1) * ∑ Q ∈ ptsOn π, c Q := by
+
+-- BD.penttila  [lean/BD/Residue.lean:262]
+theorem penttila (h4 : Module.finrank F V = 4) (L : Set (Submodule F V)) (c : ℙ F V → ℚ)
+    (hc : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ L then 1 else 0)
+    (π : Submodule F V) (hπ : Module.finrank F π = 3) (P : ℙ F V) (hP : P ∈ ptsOn π) :
+    (((linesThroughIn ⊤ P).filter (· ∈ L)).card : ℚ) + ((linesIn π).filter (· ∈ L)).card
+      = ∑ Q : ℙ F V, c Q
+        + ((Fintype.card F : ℚ) + 1) * ((linesThroughIn π P).filter (· ∈ L)).card := by
+
+-- BD.residue_congr  [lean/BD/ResidueInt.lean:67]
+theorem residue_congr (h4 : Module.finrank F V = 4) (L : Set (Submodule F V)) (c : ℙ F V → ℚ)
+    (hc : ∀ W : Submodule F V, Module.finrank F W = 2 → ∑ P ∈ ptsOn W, c P = if W ∈ L then 1 else 0)
+    (P P' : ℙ F V) :
+    (((linesThroughIn ⊤ P).filter (· ∈ L)).card : ℤ) ≡ ((linesThroughIn ⊤ P').filter (· ∈ L)).card
+      [ZMOD (Fintype.card F + 1)] := by
+
+-- BD.FieldModel.phiA_noLine  [lean/BD/FieldModel.lean:136]
+theorem phiA_noLine (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) : NoLine (phiA e a) := by
+
+-- BD.FieldModel.card_quadric  [lean/BD/Count.lean:127]
+theorem card_quadric (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) :
+    ((univ.filter fun P : ℙ F (L × L) => phiA e a P.rep = 0).card : ℤ)
+      = Fintype.card F ^ 2 + 1 := by
+
+-- BD.FieldModel.sum_eta_phiA  [lean/BD/Count.lean:163]
+theorem sum_eta_phiA (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) :
+    ∑ P : ℙ F (L × L), ηF (phiA e a P.rep) = 0 := by
+
+-- BD.FieldModel.bdWeight_total  [lean/BD/Count.lean:189]
+theorem bdWeight_total (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ) :
+    ∑ P : ℙ F (L × L), bdWeight (phiA e a) ε P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2 := by
+
+-- BD.FieldModel.bd_classes_C0  [lean/BD/C0.lean:67]
+theorem bd_classes_C0 (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    IsCLClass (bdSet (phiA e a) ε) ∧ IsCLClass (bdComplSet (phiA e a) ε) ∧
+      ∀ (b : L × L) (μ : F) (hμ : μ ≠ 0) (hb : nu e b = algebraMap F L (μ ^ 2)),
+        ∀ W : Submodule F (L × L),
+          (W.map ((mulKEquiv e b (by rw [hb]; simpa using hμ) : (L × L) ≃ₗ[F] (L × L)) :
+              (L × L) →ₗ[F] (L × L)) ∈ bdSet (phiA e a) ε ↔ W ∈ bdSet (phiA e a) ε) ∧
+          (W.map ((mulKEquiv e b (by rw [hb]; simpa using hμ) : (L × L) ≃ₗ[F] (L × L)) :
+              (L × L) →ₗ[F] (L × L)) ∈ bdComplSet (phiA e a) ε ↔ W ∈ bdComplSet (phiA e a) ε) := by
+
+-- BD.FieldModel.C0_orbit_iff  [lean/BD/Orbits.lean:87]
+theorem C0_orbit_iff (e : L) (he : ¬ IsSquare e) (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0) :
+    SameOrbit e {s : F | ∃ μ : F, μ ≠ 0 ∧ s = μ ^ 2} v w hv hw ↔
+      ∃ c : F, c ≠ 0 ∧ nu e w = algebraMap F L (c ^ 2) * nu e v := by
+
+-- BD.FieldModel.C_orbit_iff  [lean/BD/Orbits.lean:98]
+theorem C_orbit_iff (e : L) (he : ¬ IsSquare e) (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0) :
+    SameOrbit e {s : F | s ≠ 0} v w hv hw ↔ ∃ c : F, c ≠ 0 ∧ nu e w = algebraMap F L c * nu e v := by
+
+-- BD.FieldModel.weight_const_on_rays  [lean/BD/Equation4.lean:39]
+theorem weight_const_on_rays (hL : Fintype.card L = Fintype.card F ^ 2) (e : L) (he : ¬ IsSquare e)
+    (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hinv : C0Invariant e Lset) (v w : L × L) (hv : v ≠ 0) (hw : w ≠ 0)
+    (hray : ∃ μ : F, μ ≠ 0 ∧ nu e w = algebraMap F L (μ ^ 2) * nu e v) :
+    c (Projectivization.mk F v hv) = c (Projectivization.mk F w hw) := by
+
+-- BD.FieldModel.equation4  [lean/BD/Equation4.lean:72]
+theorem equation4 (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    ptVal c (l, 0) + ptVal c (0, l') + ∑ lam ∈ univ.erase (0 : F), ptVal c (l, algebraMap F L lam * l')
+      = if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then 1 else 0 := by
+
+-- BD.FieldModel.equation4_symm  [lean/BD/Equation4.lean:148]
+theorem equation4_symm (hL : Fintype.card L = Fintype.card F ^ 2) (e : L) (he : ¬ IsSquare e)
+    (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hinv : C0Invariant e Lset) (l l' : L) (hl : l ≠ 0) (lam : F) :
+    ptVal c (l, algebraMap F L lam * l') = ptVal c (l, algebraMap F L (-lam) * l') := by
+
+-- BD.FieldModel.x_int  [lean/BD/Parity.lean:40]
+theorem x_int : ∃ X : ℤ, ∑ P : ℙ F (L × L), c P = X := by
+
+-- BD.FieldModel.kdiff  [lean/BD/Parity.lean:63]
+theorem kdiff (P0 P : ℙ F (L × L)) :
+    (Fintype.card F : ℚ) * c P = Fintype.card F * c P0 + kD Lset P0 P := by
+
+-- BD.FieldModel.lemma51_i  [lean/BD/Parity.lean:78]
+theorem lemma51_i (e : L) (he : ¬ IsSquare e) (hinv : C0Invariant e Lset)
+    (hF : ringChar F ≠ 2) (P0 : ℙ F (L × L)) (X : ℤ) (hX : ∑ P : ℙ F (L × L), c P = X)
+    (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    (((if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then 1 else 0 : ℤ)) :
+        ZMod 2)
+      = (kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+        + (kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+        + ((nP Lset P0 : ℤ) - X : ℤ) := by
+
+-- BD.FieldModel.card_nonzero_squares  [lean/BD/Rays.lean:37]
+theorem card_nonzero_squares (hF : ringChar F ≠ 2) :
+    2 * (univ.filter fun s : F => s ≠ 0 ∧ IsSquare s).card = Fintype.card F - 1 := by
+
+-- BD.FieldModel.card_ray  [lean/BD/Rays.lean:70]
+theorem card_ray (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (v : L × L) (hv : v ≠ 0) :
+    2 * (univ.filter fun P : ℙ F (L × L) => SameRay F e v P.rep).card = Fintype.card F ^ 2 + 1 := by
+
+-- BD.FieldModel.axis_unique  [lean/BD/Rays.lean:188]
+theorem axis_unique (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (R R' : ℙ F (L × L))
+    (hR : R ∈ ptsOn (aLine : Submodule F (L × L)) ∪ ptsOn a'Line)
+    (hR' : R' ∈ ptsOn (aLine : Submodule F (L × L)) ∪ ptsOn a'Line)
+    (h : SameRay F e R.rep R'.rep) : R = R' := by
+
+-- BD.FieldModel.axis_exists  [lean/BD/Rays.lean:246]
+theorem axis_exists (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (P : ℙ F (L × L)) :
+    ∃ R ∈ ptsOn (aLine : Submodule F (L × L)) ∪ ptsOn a'Line, SameRay F e R.rep P.rep := by
+
+-- BD.FieldModel.x_eq_half_mul  [lean/BD/Rays.lean:317]
+theorem x_eq_half_mul (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hinv : C0Invariant e Lset) :
+    2 * ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) *
+      ((if (aLine : Submodule F (L × L)) ∈ Lset then 1 else 0) + (if a'Line ∈ Lset then 1 else 0)) := by
+
+-- BD.FieldModel.theorem12_C0  [lean/BD/Rays.lean:355]
+theorem theorem12_C0 (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hinv : C0Invariant e Lset) :
+    ∑ P : ℙ F (L × L), c P = 0 ∨ ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2 ∨
+      ∑ P : ℙ F (L × L), c P = (Fintype.card F : ℚ) ^ 2 + 1 := by
+
+-- BD.FieldModel.no_line_of_x_zero  [lean/BD/Rays.lean:383]
+theorem no_line_of_x_zero (hL : Fintype.card L = Fintype.card F ^ 2) (Lset : Set (Submodule F (L × L)))
+    (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hx : ∑ P : ℙ F (L × L), c P = 0) (W : Submodule F (L × L)) (hW : Module.finrank F W = 2) :
+    W ∉ Lset := by
+
+-- BD.FieldModel.theorem12_C0_half  [lean/BD/Rays.lean:405]
+theorem theorem12_C0_half (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) (e : L)
+    (he : ¬ IsSquare e) (Lset : Set (Submodule F (L × L))) (c : ℙ F (L × L) → ℚ)
+    (hc : ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+      ∑ P ∈ ptsOn W, c P = if W ∈ Lset then 1 else 0)
+    (hinv : C0Invariant e Lset)
+    (hin : ∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∈ Lset)
+    (hout : ∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∉ Lset) :
+    ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2 := by
+
+-- BD.FieldModel.sum_Cray  [lean/BD/FourLines.lean:79]
+theorem sum_Cray :
+    ((Fintype.card F : ℚ) ^ 2 + 1) * ∑ y : L, Cray c e y
+      = ((Fintype.card F : ℚ) - 1) * ∑ P : ℙ F (L × L), c P := by
+
+-- BD.FieldModel.two_sum_Cray  [lean/BD/FourLines.lean:208]
+theorem two_sum_Cray (η0 : F) (hη0 : ¬ IsSquare η0) (s t : L)
+    (hind : ∀ α β : F, algebraMap F L α * s + algebraMap F L β * t = 0 → α = 0 ∧ β = 0) :
+    2 * ∑ y : L, Cray c e y = ((Fintype.card F : ℚ) - 1) *
+      (Cray c e s + Cray c e (algebraMap F L η0 * s) + Cray c e t + Cray c e (algebraMap F L η0 * t)
+        + ∑ μ ∈ univ.erase (0 : F), (Cray c e (s + algebraMap F L μ * t)
+            + Cray c e (algebraMap F L η0 * (s + algebraMap F L μ * t)))) := by
+
+-- BD.FieldModel.four_lines  [lean/BD/FourLines.lean:271]
+theorem four_lines (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then (1 : ℚ) else 0)
+    + (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, a0 * l')]) ∈ Lset then (1 : ℚ) else 0)
+    + (if Submodule.span F (Set.range ![((a0 * l, 0) : L × L), (0, l')]) ∈ Lset then (1 : ℚ) else 0)
+    + (if Submodule.span F (Set.range ![((a0 * l, 0) : L × L), (0, a0 * l')]) ∈ Lset then (1 : ℚ) else 0)
+      = 2 := by
+
+-- BD.FieldModel.lemma51_ii  [lean/BD/FourLines.lean:366]
+theorem lemma51_ii (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then 1 else 0)
+    + (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, a0 * l')]) ∈ Lset then 1 else 0)
+    + (if Submodule.span F (Set.range ![((a0 * l, 0) : L × L), (0, l')]) ∈ Lset then 1 else 0)
+    + (if Submodule.span F (Set.range ![((a0 * l, 0) : L × L), (0, a0 * l')]) ∈ Lset then 1 else 0)
+      = (2 : ℕ) := by
+
+-- BD.FieldModel.lemma51_iii  [lean/BD/FourLines.lean:391]
+theorem lemma51_iii (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    ¬ (((kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00])))
+        ∧ ((kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00])))) := by
+
+-- BD.FieldModel.lemma52  [lean/BD/FourLines.lean:438]
+theorem lemma52 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    2 * ∑ μ : F, Cray c e (-e * l' ^ 2 + algebraMap F L μ * l ^ 2)
+      + (Cray c e (l ^ 2) + Cray c e (algebraMap F L η0 * l ^ 2))
+    = (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then (1 : ℚ) else 0)
+      + (if Submodule.span F (Set.range ![((a0 * l, 0) : L × L), (0, l')]) ∈ Lset then (1 : ℚ) else 0) := by
+
+-- BD.FieldModel.lemma52_second  [lean/BD/Lemma52.lean:38]
+theorem lemma52_second (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (l l' : L) (hl : l ≠ 0) (hl' : l' ≠ 0) :
+    2 * ∑ μ : F, Cray c e (l ^ 2 + algebraMap F L μ * (-e * l' ^ 2))
+      + (Cray c e (-e * l' ^ 2) + Cray c e (algebraMap F L η0 * (-e * l' ^ 2)))
+    = (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset then (1 : ℚ) else 0)
+      + (if Submodule.span F (Set.range ![((l, 0) : L × L), (0, a0 * l')]) ∈ Lset then (1 : ℚ) else 0) := by
+
+-- BD.FieldModel.affine_sum_depends  [lean/BD/Lemma52.lean:77]
+theorem affine_sum_depends (a : L →ₗ[F] F) (ha : a ≠ 0) (z : L) (hz : z ≠ 0) (haz : a z = 0)
+    (v v' : L) (hv : a v ≠ 0) (hv' : a v' ≠ 0) (hη : ηF (a v) = ηF (a v')) :
+    ∑ μ : F, Cray c e (v + algebraMap F L μ * z) = ∑ μ : F, Cray c e (v' + algebraMap F L μ * z) := by
+
+-- BD.FieldModel.card_nonsquares_L  [lean/BD/Lemma52.lean:116]
+theorem card_nonsquares_L (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2) :
+    2 * ((univ.filter fun y : L => ¬ IsSquare y).card : ℤ) = Fintype.card F ^ 2 - 1 := by
+
+-- BD.FieldModel.affine_line_square_nonsquare  [lean/BD/Lemma52.lean:146]
+theorem affine_line_square_nonsquare (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2)
+    (v z : L) (hz : z ≠ 0) (hv : ∀ κ : F, v ≠ algebraMap F L κ * z) :
+    (∃ μ : F, IsSquare (v + algebraMap F L μ * z)) ∧ (∃ μ : F, ¬ IsSquare (v + algebraMap F L μ * z)) := by
+
+-- BD.FieldModel.lemma53  [lean/BD/Lemma52.lean:263]
+theorem lemma53 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l : L) (hl : l ≠ 0)
+    (hO : ((kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00]))))
+    (a : L →ₗ[F] F) (ha : a ≠ 0) (has : a (l ^ 2) = 0) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ l' : L, ∀ hl' : l' ≠ 0,
+      (Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset ↔ ηF (a (-e * l' ^ 2)) = ε) := by
+
+-- BD.FieldModel.lemma53_P1  [lean/BD/Lemma52.lean:515]
+theorem lemma53_P1 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l' : L) (hl' : l' ≠ 0)
+    (hO : ((kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00]))))
+    (a : L →ₗ[F] F) (ha : a ≠ 0) (has : a (-e * l' ^ 2) = 0) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ l : L, ∀ hl : l ≠ 0,
+      (Submodule.span F (Set.range ![((l, 0) : L × L), (0, l')]) ∈ Lset ↔ ηF (a (l ^ 2)) = ε) := by
+
+-- BD.FieldModel.chi_sum_one  [lean/BD/Lemma54.lean:35]
+theorem chi_sum_one (W1 W2 : Submodule F (L × L))
+    (h : (((if W1 ∈ Lset then 1 else 0 : ℤ)) : ZMod 2) + ((if W2 ∈ Lset then 1 else 0 : ℤ) : ZMod 2) = 1) :
+    (if W1 ∈ Lset then (1 : ℚ) else 0) + (if W2 ∈ Lset then (1 : ℚ) else 0) = 1 := by
+
+-- BD.FieldModel.affine_sum_of_O_empty  [lean/BD/Lemma54.lean:45]
+theorem affine_sum_of_O_empty (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (P0 : ℙ F (L × L))
+    (hOs : ∀ l : L, ∀ hl : l ≠ 0, (kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00])))
+    (hOt : ∀ l' : L, ∀ hl' : l' ≠ 0, (kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00])))
+    (V Z : L) (hZ : Z ≠ 0) (hV : ∀ κ : F, V ≠ algebraMap F L κ * Z) :
+    2 * ∑ μ : F, Cray c e (V + algebraMap F L μ * Z) + (Cray c e Z + Cray c e (algebraMap F L η0 * Z)) = 1 := by
+
+-- BD.FieldModel.O_nonempty  [lean/BD/Lemma54.lean:129]
+theorem O_nonempty (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (P0 : ℙ F (L × L)) :
+    ¬ ((∀ l : L, ∀ hl : l ≠ 0, (kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00]))) ∧
+      (∀ l' : L, ∀ hl' : l' ≠ 0, (kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00])))) := by
+
+-- BD.FieldModel.card_eta_prod  [lean/BD/Lemma54.lean:229]
+theorem card_eta_prod (hF : ringChar F ≠ 2) (κ : ℤ) (hκ : κ = 1 ∨ κ = -1) :
+    2 * ((univ.filter fun p : F × F => ηF (p.1 * p.2) = κ).card : ℚ) = (Fintype.card F - 1) ^ 2 := by
+
+-- BD.FieldModel.O_P0_le_one  [lean/BD/Lemma54.lean:288]
+theorem O_P0_le_one (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l1 l2 : L) (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0)
+    (hdir : ∀ κ : F, l2 ^ 2 ≠ algebraMap F L κ * l1 ^ 2)
+    (hO1 : ((kD Lset P0 (Projectivization.mk F ((l1, 0) : L × L) (by simp [hl1])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((a0 * l1, 0) : L × L) (by simp [hl1, ha00]))))
+    (hO2 : ((kD Lset P0 (Projectivization.mk F ((l2, 0) : L × L) (by simp [hl2])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((a0 * l2, 0) : L × L) (by simp [hl2, ha00]))))
+    (a1 a2 : L →ₗ[F] F) (ha1 : a1 ≠ 0) (ha2 : a2 ≠ 0) (ha1s : a1 (l1 ^ 2) = 0) (ha2s : a2 (l2 ^ 2) = 0) :
+    False := by
+
+-- BD.FieldModel.O_P1_le_one  [lean/BD/Lemma54.lean:413]
+theorem O_P1_le_one (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l1 l2 : L) (hl1 : l1 ≠ 0) (hl2 : l2 ≠ 0)
+    (hdir : ∀ κ : F, -e * l2 ^ 2 ≠ algebraMap F L κ * (-e * l1 ^ 2))
+    (hO1 : ((kD Lset P0 (Projectivization.mk F ((0, l1) : L × L) (by simp [hl1])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((0, a0 * l1) : L × L) (by simp [hl1, ha00]))))
+    (hO2 : ((kD Lset P0 (Projectivization.mk F ((0, l2) : L × L) (by simp [hl2])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((0, a0 * l2) : L × L) (by simp [hl2, ha00]))))
+    (a1 a2 : L →ₗ[F] F) (ha1 : a1 ≠ 0) (ha2 : a2 ≠ 0) (ha1s : a1 (-e * l1 ^ 2) = 0)
+    (ha2s : a2 (-e * l2 ^ 2) = 0) :
+    False := by
+
+-- BD.FieldModel.exists_form_vanishing  [lean/BD/Theorem14.lean:40]
+theorem exists_form_vanishing (hL : Fintype.card L = Fintype.card F ^ 2) (z : L) :
+    ∃ a : L →ₗ[F] F, a ≠ 0 ∧ a z = 0 := by
+
+-- BD.FieldModel.affine_sum_notO  [lean/BD/Theorem14.lean:53]
+theorem affine_sum_notO (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (P0 : ℙ F (L × L))
+    (V Z : L) (hZ : Z ≠ 0) (hV : ∀ κ : F, V ≠ algebraMap F L κ * Z)
+    (hOs : ∀ l : L, ∀ hl : l ≠ 0, Z = l * l → (kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00])))
+    (hOt : ∀ l' : L, ∀ hl' : l' ≠ 0, -e * l' ^ 2 = Z → (kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          ≠ kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00]))) :
+    2 * ∑ μ : F, Cray c e (V + algebraMap F L μ * Z) + (Cray c e Z + Cray c e (algebraMap F L η0 * Z)) = 1 := by
+
+-- BD.FieldModel.equation5  [lean/BD/Theorem14.lean:139]
+theorem equation5 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l : L) (hl : l ≠ 0)
+    (hO : ((kD Lset P0 (Projectivization.mk F ((l, 0) : L × L) (by simp [hl])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((a0 * l, 0) : L × L) (by simp [hl, ha00]))))
+    (a : L →ₗ[F] F) (ha : a ≠ 0) (has : a (l ^ 2) = 0) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ y : L,
+      Cray c e y - Cray c e (algebraMap F L η0 * y) = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ) := by
+
+-- BD.FieldModel.equation5_P1  [lean/BD/Theorem14.lean:356]
+theorem equation5_P1 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2)
+    (P0 : ℙ F (L × L)) (l' : L) (hl' : l' ≠ 0)
+    (hO : ((kD Lset P0 (Projectivization.mk F ((0, l') : L × L) (by simp [hl'])) : ZMod 2)
+          = kD Lset P0 (Projectivization.mk F ((0, a0 * l') : L × L) (by simp [hl', ha00]))))
+    (a : L →ₗ[F] F) (ha : a ≠ 0) (has : a (-e * l' ^ 2) = 0) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ y : L,
+      Cray c e y - Cray c e (algebraMap F L η0 * y) = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ) := by
+
+-- BD.FieldModel.theorem14a  [lean/BD/Theorem14.lean:564]
+theorem theorem14a (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2) :
+    ∃ a : L →ₗ[F] F, a ≠ 0 ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ ∀ y : L,
+      Cray c e y - Cray c e (algebraMap F L η0 * y) = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ) := by
+
+-- BD.FieldModel.theorem14a_points  [lean/BD/Theorem14.lean:617]
+theorem theorem14a_points (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hx : ∑ P : ℙ F (L × L), c P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2) :
+    ∃ a : L →ₗ[F] F, a ≠ 0 ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      ∀ (b : L × L) (hb0 : nu e b ≠ 0), nu e b = algebraMap F L η0 →
+        ∀ (v : L × L) (hv : v ≠ 0),
+          c (Projectivization.mk F v hv) - c (pmap (mulKEquiv e b hb0) (Projectivization.mk F v hv))
+            = (ε : ℚ) / Fintype.card F * (ηF (phiA e a v) : ℚ) := by
+
+-- BD.FieldModel.theorem14a_unique  [lean/BD/Theorem14.lean:586]
+theorem theorem14a_unique (η0 : F) (a a' : L →ₗ[F] F) (ε ε' : ℤ) (hε : ε = 1 ∨ ε = -1)
+    (hε' : ε' = 1 ∨ ε' = -1)
+    (h : ∀ y : L, Cray c e y - Cray c e (algebraMap F L η0 * y)
+      = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ))
+    (h' : ∀ y : L, Cray c e y - Cray c e (algebraMap F L η0 * y)
+      = (ε' : ℚ) / Fintype.card F * (ηF (a' y) : ℚ)) (y : L) :
+    a y = 0 ↔ a' y = 0 := by
+
+-- BD.FieldModel.lineSum_of_points  [lean/BD/Theorem14.lean:635]
+theorem lineSum_of_points (η0 : F) (a : L →ₗ[F] F) (ε : ℤ)
+    (H : ∀ (b : L × L) (hb0 : nu e b ≠ 0), nu e b = algebraMap F L η0 →
+        ∀ (v : L × L) (hv : v ≠ 0),
+          c (Projectivization.mk F v hv) - c (pmap (mulKEquiv e b hb0) (Projectivization.mk F v hv))
+            = (ε : ℚ) / Fintype.card F * (ηF (phiA e a v) : ℚ))
+    (b : L × L) (hb0 : nu e b ≠ 0) (hb : nu e b = algebraMap F L η0)
+    (W : Submodule F (L × L)) (hW : Module.finrank F W = 2) :
+    (if W ∈ Lset then (1 : ℚ) else 0)
+      - (if W.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L)) ∈ Lset
+          then (1 : ℚ) else 0)
+      = (ε : ℚ) / Fintype.card F * (etaSum (phiA e a) W : ℚ) := by
+
+-- BD.FieldModel.tangents_of_lineSum  [lean/BD/Theorem14.lean:661]
+theorem tangents_of_lineSum (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)
+    (b : L × L) (hb0 : nu e b ≠ 0) (W : Submodule F (L × L)) (hW : Module.finrank F W = 2)
+    (key : (if W ∈ Lset then (1 : ℚ) else 0)
+      - (if W.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L)) ∈ Lset
+          then (1 : ℚ) else 0)
+      = (ε : ℚ) / Fintype.card F * (etaSum (phiA e a) W : ℚ)) :
+    (¬ (W ∈ Lset ↔ W.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L))
+        ∈ Lset) ↔ W ∈ tangents (phiA e a) 1 ∪ tangents (phiA e a) (-1)) ∧
+      (W ∈ tangents (phiA e a) 1 ∪ tangents (phiA e a) (-1) →
+        (W ∈ Lset ↔ W ∈ tangents (phiA e a) ε)) := by
+
+-- BD.FieldModel.mem_image_sigma_iff  [lean/BD/Theorem14.lean:732]
+theorem mem_image_sigma_iff (e : L) (Lset : Set (Submodule F (L × L)))
+    (hinv : C0Invariant e Lset) (η0 : F) (hη00 : η0 ≠ 0) (b : L × L) (hb0 : nu e b ≠ 0)
+    (hb : nu e b = algebraMap F L η0) (W : Submodule F (L × L)) :
+    (∃ W' ∈ Lset, W'.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L)) = W)
+      ↔ W.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L)) ∈ Lset := by
+
+-- BD.FieldModel.theorem14  [lean/BD/Theorem14.lean:765]
+theorem theorem14 (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (ha00 : a0 ≠ 0) (hpos : 0 < ∑ P : ℙ F (L × L), c P)
+    (hlt : ∑ P : ℙ F (L × L), c P < (Fintype.card F : ℚ) ^ 2 + 1) :
+    ∃ a : L →ₗ[F] F, a ≠ 0 ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      (∀ (b : L × L) (hb0 : nu e b ≠ 0), nu e b = algebraMap F L η0 →
+        ∀ (v : L × L) (hv : v ≠ 0),
+          c (Projectivization.mk F v hv) - c (pmap (mulKEquiv e b hb0) (Projectivization.mk F v hv))
+            = (ε : ℚ) / Fintype.card F * (ηF (phiA e a v) : ℚ)) ∧
+      (∀ (b : L × L) (hb0 : nu e b ≠ 0), nu e b = algebraMap F L η0 →
+        ∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+          (¬ (W ∈ Lset ↔ ∃ W' ∈ Lset,
+              W'.map ((mulKEquiv e b hb0 : (L × L) ≃ₗ[F] (L × L)) : (L × L) →ₗ[F] (L × L)) = W)
+            ↔ W ∈ tangents (phiA e a) 1 ∪ tangents (phiA e a) (-1)) ∧
+          (W ∈ tangents (phiA e a) 1 ∪ tangents (phiA e a) (-1) →
+              (W ∈ Lset ↔ W ∈ tangents (phiA e a) ε))) := by
+
+-- BD.gcd_sq_add_one_odd  [lean/BD/Theorem11.lean:32]
+theorem gcd_sq_add_one_odd (q : ℕ) (hq : Odd q) : Nat.gcd (q ^ 2 + 1) (q + 1) = 2 := by
+
+-- BD.gcd_sq_add_one_even  [lean/BD/Theorem11.lean:39]
+theorem gcd_sq_add_one_even (q : ℕ) (hq : Even q) : Nat.gcd (q ^ 2 + 1) (q + 1) = 1 := by
+
+-- BD.eq_half_of_dvd  [lean/BD/Theorem11.lean:51]
+theorem eq_half_of_dvd (q x : ℕ) (hq : Odd q) (h0 : 0 < x) (h1 : x < q ^ 2 + 1)
+    (hd : (q ^ 2 + 1) / 2 ∣ x) : x = (q ^ 2 + 1) / 2 := by
+
+-- BD.FieldModel.bd_satisfies_theorem11  [lean/BD/Theorem11.lean:141]
+theorem bd_satisfies_theorem11 (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2)
+    (e : L) (he : ¬ IsSquare e) (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ) (hε : ε = 1 ∨ ε = -1) :
+    IsCLClass (bdSet (phiA e a) ε) ∧ IsCLClass (bdComplSet (phiA e a) ε) ∧
+    ((∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∈ bdSet (phiA e a) ε) ∧
+      (∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∉ bdSet (phiA e a) ε)) ∧
+    ((∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∈ bdComplSet (phiA e a) ε) ∧
+      (∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∉ bdComplSet (phiA e a) ε)) ∧
+    ∑ P : ℙ F (L × L), bdWeight (phiA e a) ε P = ((Fintype.card F : ℚ) ^ 2 + 1) / 2 := by
+
+-- BD.FieldModel.nu_lineVec  [lean/BD/Lines.lean:83]
+theorem nu_lineVec (e : L) (b : L × L) (l l' α : L) :
+    nu e (lineVec (F := F) e b l l' α)
+
+-- BD.FieldModel.nu_tauE  [lean/BD/Lines.lean:144]
+theorem nu_tauE (e : L) (b : L × L) (hb0 : nu e b ≠ 0) (η0 : F) (hη00 : η0 ≠ 0) (a0 : L)
+    (ha0 : a0 * a0 = algebraMap F L η0) (v : L × L) :
+    nu e (tauE e b hb0 η0 hη00 a0 ha0 v) = algebraMap F L η0 * nu e v := by
+
+-- BD.FieldModel.tauE_map_lineW  [lean/BD/Lines.lean:162]
+theorem tauE_map_lineW (e : L) (b : L × L)
+    (hb0 : nu e b ≠ 0) (η0 : F) (hη00 : η0 ≠ 0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (l l' : L) :
+    (lineW (F := F) e b hb0 l l').map
+
+-- BD.FieldModel.etaSum_zero_of_tau  [lean/BD/Lemma61.lean:92]
+theorem etaSum_zero_of_tau : etaSum (phiA e a) W = 0 := by
+
+-- BD.FieldModel.card_singOn_of_tau  [lean/BD/Lemma61.lean:99]
+theorem card_singOn_of_tau (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2)
+    (he : ¬ IsSquare e) (ha : a ≠ 0) :
+    (singOn (phiA e a) W).card = 0 ∨ (singOn (phiA e a) W).card = 2 := by
+
+-- BD.FieldModel.line_parity  [lean/BD/Lemma61.lean:164]
+theorem line_parity (η0 : F) (hη0 : ¬ IsSquare η0) (a : L →ₗ[F] F) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)
+    (H5 : ∀ y : L, Cray c e y - Cray c e (algebraMap F L η0 * y)
+      = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ))
+    (W : Submodule F (L × L)) (hW : Module.finrank F W = 2)
+    (τ : (L × L) ≃ₗ[F] (L × L)) (hτW : W.map (τ : (L × L) →ₗ[F] (L × L)) = W)
+    (hτν : ∀ v, nu e (τ v) = algebraMap F L η0 * nu e v) (hττ : ∀ v, τ (τ v) = η0 • v)
+    (P0 : ℙ F (L × L)) (X : ℤ) (hX : ∑ P : ℙ F (L × L), c P = X) :
+    (((if W ∈ Lset then 1 else 0 : ℤ)) : ZMod 2)
+      = (((nP Lset P0 : ℤ) - X : ℤ) : ZMod 2)
+        + ((((ptsOn W).filter fun P => ηF (phiA e a P.rep) = ε).card : ℤ) : ZMod 2) := by
+
+-- BD.FieldModel.lemma61  [lean/BD/Lemma61.lean:303]
+theorem lemma61 (η0 : F) (hη0 : ¬ IsSquare η0) (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ)
+    (hε : ε = 1 ∨ ε = -1)
+    (H5 : ∀ y : L, Cray c e y - Cray c e (algebraMap F L η0 * y)
+      = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ))
+    (W : Submodule F (L × L)) (hW : Module.finrank F W = 2)
+    (τ : (L × L) ≃ₗ[F] (L × L)) (hτW : W.map (τ : (L × L) →ₗ[F] (L × L)) = W)
+    (hτν : ∀ v, nu e (τ v) = algebraMap F L η0 * nu e v) (hττ : ∀ v, τ (τ v) = η0 • v)
+    (P0 : ℙ F (L × L)) (X : ℤ) (hX : ∑ P : ℙ F (L × L), c P = X) :
+    ∑ v ∈ univ.filter (fun v : L × L => v ≠ 0 ∧ v ∈ W),
+      (wfun c e η0 (nu e v) - wstar (c3const Lset P0 X) a (nu e v)) = 0 := by
+
+-- BD.FieldModel.ortho_alpha  [lean/BD/Lemma61.lean:368]
+theorem ortho_alpha (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (a : L →ₗ[F] F) (ha : a ≠ 0) (ε : ℤ) (hε : ε = 1 ∨ ε = -1)
+    (H5 : ∀ y : L, Cray c e y - Cray c e (algebraMap F L η0 * y)
+      = (ε : ℚ) / Fintype.card F * (ηF (a y) : ℚ))
+    (P0 : ℙ F (L × L)) (X : ℤ) (hX : ∑ P : ℙ F (L × L), c P = X)
+    (b : L × L) (hb0 : nu e b ≠ 0) (l l' : L) (hl : l ≠ 0) :
+    ∑ α ∈ univ.filter (fun α : L => α ≠ 0),
+      (wfun c e η0 (nu e b * (l ^ 2 * α ^ 2 + (-e * l' ^ 2) * (α ^ Fintype.card F) ^ 2))
+        - wstar (c3const Lset P0 X) a
+            (nu e b * (l ^ 2 * α ^ 2 + (-e * l' ^ 2) * (α ^ Fintype.card F) ^ 2))) = 0 := by
+
+-- BD.FieldModel.fixed_mem_F  [lean/BD/Lemma62.lean:53]
+theorem fixed_mem_F (y : L)
+    (hy : y ^ Fintype.card F = y) : ∃ f : F, algebraMap F L f = y := by
+
+-- BD.FieldModel.sum_mulChar_ratio  [lean/BD/Lemma62.lean:110]
+theorem sum_mulChar_ratio (ψ : MulChar L ℂ) (hψ : ψ ≠ 1) (c1 c2 : L) (h : c1 ≠ c2) :
+    ∑ z : L, ψ (z + c1) * ψ⁻¹ (z + c2) = -1 := by
+
+-- BD.FieldModel.inner_eq  [lean/BD/Lemma62.lean:139]
+theorem inner_eq (ψ : MulChar L ℂ) (hψF : ∀ f : F, f ≠ 0 → ψ (algebraMap F L f) = 1)
+    (α β : L) (hα : α ≠ 0) (hβ : β ≠ 0)
+    (heq : α ^ 2 * (β ^ Fintype.card F) ^ 2 = β ^ 2 * (α ^ Fintype.card F) ^ 2) :
+    ∑ z : L, (1 - etaC L z) * (ψ (α ^ 2 + (α ^ Fintype.card F) ^ 2 * z)
+      * ψ⁻¹ (β ^ 2 + (β ^ Fintype.card F) ^ 2 * z)) = (Fintype.card F : ℂ) ^ 2 := by
+
+-- BD.FieldModel.inner_ne_re  [lean/BD/Lemma62.lean:206]
+theorem inner_ne_re (hW3 : Weil3 L) (ψ : MulChar L ℂ) (hψ : ψ ≠ 1) (α β : L) (hα : α ≠ 0)
+    (hβ : β ≠ 0) (hne : α ^ 2 * (β ^ Fintype.card F) ^ 2 ≠ β ^ 2 * (α ^ Fintype.card F) ^ 2) :
+    -(2 * (Fintype.card F : ℝ) + 1) ≤ (∑ z : L, (1 - etaC L z) * (ψ (α ^ 2 + (α ^ Fintype.card F) ^ 2 * z)
+      * ψ⁻¹ (β ^ 2 + (β ^ Fintype.card F) ^ 2 * z))).re := by
+
+-- BD.FieldModel.card_eq_pairs  [lean/BD/Lemma62.lean:256]
+theorem card_eq_pairs (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L) (ha0 : a0 * a0 = algebraMap F L η0)
+    (α : L) (hα : α ≠ 0) :
+    2 * (Fintype.card F - 1) ≤ (univ.filter (fun β : L => β ≠ 0 ∧
+      α ^ 2 * (β ^ Fintype.card F) ^ 2 = β ^ 2 * (α ^ Fintype.card F) ^ 2)).card := by
+
+-- BD.FieldModel.lemma62  [lean/BD/Lemma62.lean:309]
+theorem lemma62 (hW3 : Weil3 L) (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L)
+    (ha0 : a0 * a0 = algebraMap F L η0) (ψ : MulChar L ℂ)
+    (hψF : ∀ f : F, f ≠ 0 → ψ (algebraMap F L f) = 1) (hψ2 : ψ ^ 2 ≠ 1) :
+    ∃ z : L, ¬ IsSquare z ∧ Ssum (F := F) ψ z ≠ 0 := by
+
+-- BD.FieldModel.sum_mulChar_eq_zero  [lean/BD/Lemma63.lean:38]
+theorem sum_mulChar_eq_zero (a : L) (ha : a ≠ 1) : ∑ ψ : MulChar L ℂ, ψ a = 0 := by
+
+-- BD.FieldModel.inversion  [lean/BD/Lemma63.lean:52]
+theorem inversion (g : L → ℂ) (y : L) (hy : y ≠ 0) :
+    ∑ ψ : MulChar L ℂ, ψ y * ghat g ψ = (Fintype.card (MulChar L ℂ) : ℂ) * g y := by
+
+-- BD.FieldModel.lemma63  [lean/BD/Lemma63.lean:102]
+theorem lemma63 (hW3 : Weil3 L) (η0 : F) (hη0 : ¬ IsSquare η0) (a0 : L)
+    (ha0 : a0 * a0 = algebraMap F L η0) (G : L → ℚ)
+    (hG : ∀ f : F, f ≠ 0 → ∀ y : L, G (algebraMap F L f * y) = G y)
+    (h0 : ∀ c : L, c ≠ 0 → ∑ α ∈ univ.filter (fun α : L => α ≠ 0), G (c * α ^ 2) = 0)
+    (h1 : ∀ c : L, c ≠ 0 → ∀ z : L, ¬ IsSquare z →
+      ∑ α ∈ univ.filter (fun α : L => α ≠ 0), G (c * (α ^ 2 + (α ^ qq) ^ 2 * z)) = 0)
+    (y : L) (hy : y ≠ 0) : G y = 0 := by
+
+-- BD.FieldModel.weil3_of_weilBoundSplit  [lean/BD/Weil.lean:61]
+theorem weil3_of_weilBoundSplit (hW : WeilBoundSplit K) : Weil3 K := by
+
+-- BD.FieldModel.theorem11_only_if  [lean/BD/Theorem11Proof.lean:79]
+theorem theorem11_only_if (hW3 : Weil3 L)
+    (hin : ∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∈ Lset)
+    (hout : ∃ W : Submodule F (L × L), Module.finrank F W = 2 ∧ W ∉ Lset) :
+    ∃ a : L →ₗ[F] F, a ≠ 0 ∧ ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      ((∀ W : Submodule F (L × L), Module.finrank F W = 2 → (W ∈ Lset ↔ W ∈ bdSet (phiA e a) ε)) ∨
+        (∀ W : Submodule F (L × L), Module.finrank F W = 2 →
+          (W ∈ Lset ↔ W ∈ bdComplSet (phiA e a) ε))) := by
+
+-- BD.FieldModel.theorem11C0_of_weil  [lean/BD/Theorem11Proof.lean:189]
+theorem theorem11C0_of_weil (hF : ringChar F ≠ 2) (hL : Fintype.card L = Fintype.card F ^ 2)
+    (hW : WeilBoundSplit L) : Theorem11C0 F L := by
+
+-- BD.NonVacuity.bd_PG33  [lean/BD/NonVacuity.lean:40]
+theorem bd_PG33 : ∃ (e : GaloisField 3 2) (a : GaloisField 3 2 →ₗ[ZMod 3] ZMod 3) (_ : ¬ IsSquare e)
+    (_ : a ≠ 0), IsCLClass (bdSet (phiA e a) 1) ∧
+      ∑ P : ℙ (ZMod 3) (GaloisField 3 2 × GaloisField 3 2), bdWeight (phiA e a) 1 P = 5 := by

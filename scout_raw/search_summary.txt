@@ -1,0 +1,149 @@
+oa_cl_2024: count=26 returned=26
+   2024 | Cameron–Liebler sets in permutation groups | Jozefien D’haeseleer, Karen Meagher, Venkata Raghu Tej Panta | https://doi.org/10.5802/alco.363
+   2025 | Regular ovoids and Cameron-Liebler sets of generators in polar spaces | Maarten De Boeck, Jozefien D’haeseleer, Morgan Rodgers | https://doi.org/10.1016/j.jcta.2025.106029
+   2026 | Cameron-Liebler sets of generators in the Klein quadric Q+(5,q) | Jozefien D’haeseleer, Jonathan Mannaert, Leo Storme | https://doi.org/10.1016/j.disc.2026.115191
+   2026 | A Survey of Cameron-Liebler Sets and Low Degree Boolean Functions in Grassmann Graphs | Ferdinand Ihringer | https://doi.org/10.1007/978-3-032-18810-6_11
+   2026 | Collineations of affine Cameron–Liebler line classes, with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25464395
+   2026 | Cameron–Liebler line classes in PG(3,7) at x = 18, 21, 24 | Joshua Bald | https://doi.org/10.5281/zenodo.24810796
+   2026 | Cameron–Liebler line classes of PG(n, 7), n ≥ 4, are trivial | Joshua Bald | https://doi.org/10.5281/zenodo.24845109
+   2026 | Cameron–Liebler line classes of PG(3,7): there is no class with parameter 18 | Joshua Bald | https://doi.org/10.5281/zenodo.25297489
+   2024 | On two non-existence results for Cameron–Liebler k-sets in $${{\,\mathrm{\textrm{PG}}\,}}(n,q)$$ | Jan De Beule, Jonathan Mannaert, Leo Storme | https://doi.org/10.1007/s10623-024-01505-8
+   2026 | Collineations of Cameron–Liebler line classes of PG(3, q), with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25496740
+   2026 | Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25580393
+   2026 | Affine two-intersection sets and the q = 9 Cameron–Liebler classes in PG(n,9), n ≥ 4: a machine-checked reduct | Joshua Bald | https://doi.org/10.5281/zenodo.25171313
+   2026 | Affine Cameron–Liebler line classes of AG(3,9) with parameter 36: the index form, the structure, and the symme | Joshua Bald | https://doi.org/10.5281/zenodo.25534365
+   2026 | Cameron–Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.24992507
+   2026 | Cameron–Liebler line classes of PG(n,11), n ≥ 4: a certified reduction to forty-nine configurations | Joshua Bald | https://doi.org/10.5281/zenodo.25311243
+   2026 | Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25667538
+   2026 | Defect identities and collineations of order p of Cameron–Liebler line classes of PG(3, ph), with a Lean 4 ari | Joshua Bald | https://doi.org/10.5281/zenodo.25502935
+   2026 | Cameron–Liebler line classes with parameter (q² − 1)/2: uniqueness under the prescribed group, the full stabil | Joshua Bald | https://doi.org/10.5281/zenodo.25666882
+   2026 | Cameron–Liebler line classes with parameter (q²−1)/2 for every q ≡ 1 (mod 4), and affine two-intersection sets | Joshua Bald | https://doi.org/10.5281/zenodo.24793066
+   2026 | Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core the Smith group of the incidence | Joshua Bald | https://doi.org/10.5281/zenodo.25546304
+   2024 | The degree of functions in the Johnson and q-Johnson schemes | Michael Kiermaier, Jonathan Mannaert, Alfred Wassermann | https://doi.org/10.1016/j.jcta.2024.105979
+   2024 | The classification of Boolean degree 1 functions in high-dimensional finite vector spaces | Ferdinand Ihringer | https://doi.org/10.1090/proc/16957
+   2025 | Regular sets of lines in rank 3 polar spaces | Ferdinand Ihringer, Morgan Rodgers | https://doi.org/10.1016/j.ffa.2024.102569
+   2026 | There is no set of type (3,6) in AG(3,9): a computer-assisted proof with machine-checked certificates | Joshua Bald | https://doi.org/10.5281/zenodo.25171193
+   2026 | Contextuality in the $n$-qubit Pauli group | Markus Frembs | https://doi.org/10.48550/arxiv.2608.11993
+   2024 | Heterogeneous Appearance Content on Television: Interpretation and Impact on Body Image | Chelly Maes, Jessica M. Alleva, Laura Vandenbosch | https://doi.org/10.17605/osf.io/54mtu
+oa_cl_2026jun: count=17 returned=17
+   2026 | Collineations of affine Cameron–Liebler line classes, with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25464395
+   2026 | Cameron–Liebler line classes in PG(3,7) at x = 18, 21, 24 | Joshua Bald | https://doi.org/10.5281/zenodo.24810796
+   2026 | Cameron–Liebler line classes of PG(n, 7), n ≥ 4, are trivial | Joshua Bald | https://doi.org/10.5281/zenodo.24845109
+   2026 | Cameron–Liebler line classes of PG(3,7): there is no class with parameter 18 | Joshua Bald | https://doi.org/10.5281/zenodo.25297489
+   2026 | Collineations of Cameron–Liebler line classes of PG(3, q), with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25496740
+   2026 | Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25580393
+   2026 | Affine two-intersection sets and the q = 9 Cameron–Liebler classes in PG(n,9), n ≥ 4: a machine-checked reduct | Joshua Bald | https://doi.org/10.5281/zenodo.25171313
+   2026 | Affine Cameron–Liebler line classes of AG(3,9) with parameter 36: the index form, the structure, and the symme | Joshua Bald | https://doi.org/10.5281/zenodo.25534365
+   2026 | Cameron–Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.24992507
+   2026 | Cameron–Liebler line classes of PG(n,11), n ≥ 4: a certified reduction to forty-nine configurations | Joshua Bald | https://doi.org/10.5281/zenodo.25311243
+   2026 | Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25667538
+   2026 | Defect identities and collineations of order p of Cameron–Liebler line classes of PG(3, ph), with a Lean 4 ari | Joshua Bald | https://doi.org/10.5281/zenodo.25502935
+   2026 | Cameron–Liebler line classes with parameter (q² − 1)/2: uniqueness under the prescribed group, the full stabil | Joshua Bald | https://doi.org/10.5281/zenodo.25666882
+   2026 | Cameron–Liebler line classes with parameter (q²−1)/2 for every q ≡ 1 (mod 4), and affine two-intersection sets | Joshua Bald | https://doi.org/10.5281/zenodo.24793066
+   2026 | Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core the Smith group of the incidence | Joshua Bald | https://doi.org/10.5281/zenodo.25546304
+   2026 | There is no set of type (3,6) in AG(3,9): a computer-assisted proof with machine-checked certificates | Joshua Bald | https://doi.org/10.5281/zenodo.25171193
+   2026 | Contextuality in the $n$-qubit Pauli group | Markus Frembs | https://doi.org/10.48550/arxiv.2608.11993
+oa_cl_singer: count=86 returned=25
+oa_cl_cyclic: count=194 returned=25
+oa_cl_quadric: count=59 returned=25
+oa_cl_bruen: count=78 returned=25
+oa_bruen_drudge: count=78 returned=25
+oa_cl_char: count=135 returned=25
+oa_cl_char2: count=476 returned=25
+oa_cl_subgroup: count=93 returned=25
+oa_bd1999: count=61 returned=5
+   2006 | Cameron-Liebler line classes in PG(3,4) | Patrick Govaerts, Tim Penttila | https://doi.org/10.36045/bbms/1136902616
+   2020 | Cameron-Liebler line classes in PG(3,q) | Hanlin Zou | https://doi.org/10.58088/eax8-w882
+   2011 | Cameron–Liebler line classes | Morgan Rodgers | https://doi.org/10.1007/s10623-011-9581-2
+   2018 | Cameron‐Liebler line classes in PG(3, 5) | Alexander L. Gavrilyuk, Ilia Matkin | https://doi.org/10.1002/jcd.21625
+   2017 | Derivation of Cameron–Liebler line classes | Alexander L. Gavrilyuk, Ilia Matkin, Tim Penttila | https://doi.org/10.1007/s10623-017-0338-4
+oa_cl_recent: count=21 returned=21
+   2025 | Regular ovoids and Cameron-Liebler sets of generators in polar spaces | Maarten De Boeck, Jozefien D’haeseleer, Morgan Rodgers | https://doi.org/10.1016/j.jcta.2025.106029
+   2026 | Cameron-Liebler sets of generators in the Klein quadric Q+(5,q) | Jozefien D’haeseleer, Jonathan Mannaert, Leo Storme | https://doi.org/10.1016/j.disc.2026.115191
+   2026 | A Survey of Cameron-Liebler Sets and Low Degree Boolean Functions in Grassmann Graphs | Ferdinand Ihringer | https://doi.org/10.1007/978-3-032-18810-6_11
+   2026 | Collineations of affine Cameron–Liebler line classes, with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25464395
+   2026 | Cameron–Liebler line classes in PG(3,7) at x = 18, 21, 24 | Joshua Bald | https://doi.org/10.5281/zenodo.24810796
+   2026 | Cameron–Liebler line classes of PG(n, 7), n ≥ 4, are trivial | Joshua Bald | https://doi.org/10.5281/zenodo.24845109
+   2026 | Cameron–Liebler line classes of PG(3,7): there is no class with parameter 18 | Joshua Bald | https://doi.org/10.5281/zenodo.25297489
+   2026 | Collineations of Cameron–Liebler line classes of PG(3, q), with a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.25496740
+   2026 | Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stabiliser, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25580393
+   2026 | Affine two-intersection sets and the q = 9 Cameron–Liebler classes in PG(n,9), n ≥ 4: a machine-checked reduct | Joshua Bald | https://doi.org/10.5281/zenodo.25171313
+   2026 | Affine Cameron–Liebler line classes of AG(3,9) with parameter 36: the index form, the structure, and the symme | Joshua Bald | https://doi.org/10.5281/zenodo.25534365
+   2026 | Cameron–Liebler line classes of PG(n,7) and PG(n,8): exact certificates and a Lean 4 arithmetic core | Joshua Bald | https://doi.org/10.5281/zenodo.24992507
+   2026 | Cameron–Liebler line classes of PG(n,11), n ≥ 4: a certified reduction to forty-nine configurations | Joshua Bald | https://doi.org/10.5281/zenodo.25311243
+   2026 | Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a Lean 4 core | Joshua Bald | https://doi.org/10.5281/zenodo.25667538
+   2026 | Defect identities and collineations of order p of Cameron–Liebler line classes of PG(3, ph), with a Lean 4 ari | Joshua Bald | https://doi.org/10.5281/zenodo.25502935
+   2026 | Cameron–Liebler line classes with parameter (q² − 1)/2: uniqueness under the prescribed group, the full stabil | Joshua Bald | https://doi.org/10.5281/zenodo.25666882
+   2026 | Cameron–Liebler line classes with parameter (q²−1)/2 for every q ≡ 1 (mod 4), and affine two-intersection sets | Joshua Bald | https://doi.org/10.5281/zenodo.24793066
+   2026 | Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core the Smith group of the incidence | Joshua Bald | https://doi.org/10.5281/zenodo.25546304
+   2025 | Regular sets of lines in rank 3 polar spaces | Ferdinand Ihringer, Morgan Rodgers | https://doi.org/10.1016/j.ffa.2024.102569
+   2026 | There is no set of type (3,6) in AG(3,9): a computer-assisted proof with machine-checked certificates | Joshua Bald | https://doi.org/10.5281/zenodo.25171193
+   2026 | Contextuality in the $n$-qubit Pauli group | Markus Frembs | https://doi.org/10.48550/arxiv.2608.11993
+arxiv_cl: total=33 returned=33
+    2026-08-12 | Contextuality in the $n$-qubit Pauli group | http://arxiv.org/abs/2608.11993v1
+    2025-03-11 | Cameron-Liebler sets of generators in the Klein quadric $Q^+(5,q)$ | http://arxiv.org/abs/2503.08260v1
+    2024-11-25 | A Survey of Cameron-Liebler Sets and Low Degree Boolean Functions in Grassmann Graphs | http://arxiv.org/abs/2411.16288v2
+    2024-05-13 | The degree of functions in the Johnson and q-Johnson schemes | http://arxiv.org/abs/2405.07572v2
+    2024-03-01 | On two non-existence results for Cameron-Liebler $k$-sets in $\mathrm{PG}(n,q)$ | http://arxiv.org/abs/2403.00519v1
+    2023-12-07 | The classification of Boolean degree $1$ functions in high-dimensional finite vector spaces | http://arxiv.org/abs/2312.03975v3
+    2023-12-04 | Regular sets of lines in rank 3 polar spaces | http://arxiv.org/abs/2312.02397v2
+    2023-10-23 | Regular ovoids and Cameron-Liebler sets of generators in polar spaces | http://arxiv.org/abs/2310.14739v1
+    2023-08-16 | Cameron-Liebler sets in permutation groups | http://arxiv.org/abs/2308.08254v1
+    2022-12-14 | Cameron-Liebler sets for maximal totally isotropic flats in classical affine spaces | http://arxiv.org/abs/2212.07106v2
+    2022-02-08 | Degree 2 Boolean Functions on Grassmann Graphs | http://arxiv.org/abs/2202.03940v3
+    2021-10-18 | A modular equality for Cameron-Liebler line classes in projective and affine spaces of odd dimension | http://arxiv.org/abs/2110.09330v1
+    2021-06-10 | Cameron-Liebler k-sets in subspaces and non-existence conditions | http://arxiv.org/abs/2106.05684v2
+    2020-06-29 | Cameron-Liebler line classes | http://arxiv.org/abs/2006.16352v1
+    2020-06-25 | Cameron-Liebler Line Classes with parameter $x=\frac{(q+1)^2}{3}$ | http://arxiv.org/abs/2006.14206v1
+    2020-05-03 | Cameron-Liebler sets in Hamming graphs | http://arxiv.org/abs/2005.02227v2
+    2020-04-05 | Cameron-Liebler sets in bilinear forms graphs | http://arxiv.org/abs/2004.02104v3
+    2020-03-27 | Cameron-Liebler $k$-sets in $\text{AG}(n,q)$ | http://arxiv.org/abs/2003.12429v2
+    2020-02-16 | Remarks on the Erdős Matching Conjecture for Vector Spaces | http://arxiv.org/abs/2002.06601v3
+    2020-02-07 | Cameron-Liebler line classes in AG(3,q) | http://arxiv.org/abs/2002.02700v2
+    2019-11-11 | On tight sets of hyperbolic quadrics | http://arxiv.org/abs/1911.04130v1
+    2019-02-04 | Equivalent definitions for (degree one) Cameron-Liebler classes of generators in finite classical polar spaces | http://arxiv.org/abs/1902.01252v1
+    2018-07-24 | Cameron-Liebler line classes of ${\rm PG}(3,q)$ admitting ${\rm PGL}(2,q)$ | http://arxiv.org/abs/1807.09118v1
+    2018-05-24 | Cameron-Liebler sets of k-spaces in PG(n,q) | http://arxiv.org/abs/1805.09539v3
+    2018-03-28 | Cameron-Liebler line classes in ${\rm PG}(3,5)$ | http://arxiv.org/abs/1803.10442v1
+    2018-01-18 | Boolean degree 1 functions on some classical association schemes | http://arxiv.org/abs/1801.06034v4
+    2017-12-17 | Cameron-Liebler sets of generators in finite classical polar spaces | http://arxiv.org/abs/1712.06176v2
+    2017-07-06 | New Cameron-Liebler line classes with parameter $\frac{q^2+1}{2}$ | http://arxiv.org/abs/1707.01878v1
+    2016-09-13 | Derivation of Cameron-Liebler line classes | http://arxiv.org/abs/1609.03774v2
+    2016-01-14 | The Cameron-Liebler problem for sets | http://arxiv.org/abs/1601.03628v1
+    2014-09-19 | A new family of tight sets in $\mathcal{Q}^{+}(5,q)$ | http://arxiv.org/abs/1409.5634v1
+    2014-06-25 | Cameron-Liebler line classes with parameter $x=\frac{q^2-1}{2}$ | http://arxiv.org/abs/1406.6526v2
+    2012-05-10 | A note on Cameron - Liebler line classes in PG(n,4) | http://arxiv.org/abs/1205.2351v2
+arxiv_bd: total=0 returned=0
+arxiv_cl_singer: total=0 returned=0
+arxiv_cl_cyclic: total=1 returned=1
+    2020-06-29 | Cameron-Liebler line classes | http://arxiv.org/abs/2006.16352v1
+arxiv_cl_quadric: total=3 returned=3
+    2025-03-11 | Cameron-Liebler sets of generators in the Klein quadric $Q^+(5,q)$ | http://arxiv.org/abs/2503.08260v1
+    2019-11-11 | On tight sets of hyperbolic quadrics | http://arxiv.org/abs/1911.04130v1
+    2014-09-19 | A new family of tight sets in $\mathcal{Q}^{+}(5,q)$ | http://arxiv.org/abs/1409.5634v1
+ERR zenodo_cl.json HTTP Error 400: BAD REQUEST
+zenodo_cl Expecting value: line 1 column 1 (char 0)
+ERR zenodo_bd.json HTTP Error 400: BAD REQUEST
+zenodo_bd Expecting value: line 1 column 1 (char 0)
+ERR zenodo_bruen_drudge.json HTTP Error 400: BAD REQUEST
+zenodo_bruen_drudge Expecting value: line 1 column 1 (char 0)
+github_cl: total=18
+    jpbald93/collineations-affine-cameron-liebler-line-classes | Collineations of affine Cameron–Liebler line classes: eigenvalue criteria, the q
+    jpbald93/cameron-liebler-line-classes-parameter-half | Cameron–Liebler line classes with parameter (q² − 1)/2: uniqueness under the pre
+    jpbald93/cameron-liebler-line-classes-norm-subgroups | Cameron–Liebler line classes of PG(3,q) invariant under norm subgroups, with a L
+    jpbald93/cameron-liebler-line-classes-cubic-surfaces | Cameron–Liebler line classes from cubic surfaces, with a Lean 4 arithmetic core:
+    jpbald93/cameron-liebler-line-classes-cubic-pencils-census | Pencils of plane cubics and Cameron–Liebler line classes: a census for q ≤ 59 — 
+    jpbald93/cameron-liebler-line-classes-pg37-stabiliser | Cameron–Liebler line classes in PG(3,7) with parameter 18, 21 or 24 have trivial
+    jpbald93/cameron-liebler-line-classes-affine-two-intersection-sets | Cameron–Liebler line classes with parameter (q²−1)/2 for every q ≡ 1 (mod 4), an
+    jpbald93/cameron-liebler-line-classes-pg-n7-trivial | Cameron–Liebler line classes of PG(n,7), n ≥ 4, are trivial — Lean 4 arithmetic 
+    jpbald93/collineations-cameron-liebler-line-classes-pg3q | Collineations of Cameron–Liebler line classes of PG(3,q): potentials and pencil 
+    jpbald93/cameron-liebler-line-classes-pg37-parameter-25 | Cameron–Liebler line classes of PG(3,7) with parameter 25 and a non-trivial stab
+    jpbald93/cameron-liebler-line-classes-pg-n11-reduction | Cameron–Liebler line classes of PG(n,11), n ≥ 4: a certified reduction to forty-
+    jpbald93/cameron-liebler-line-classes-pg3q-lattice-points | Cameron–Liebler line classes of PG(3,q) as lattice points, with a Lean 4 core: p
+    jpbald93/affine-cameron-liebler-line-classes-ag39-parameter-36 | 
+    jpbald93/cameron-liebler-line-classes-pg37-parameter-18 | Cameron–Liebler line classes of PG(3,7): there is no class with parameter 18 — p
+    jpbald93/collineations-order-p-cameron-liebler-line-classes-pg3ph | Defect identities and collineations of order p of Cameron–Liebler line classes o
+    DanPalmarin/CLsetEnumeration | This is a program written in GAP used to enumerate all Cameron-Liebler sets (inc
+    jpbald93/cl-pg-n7-n8-lean | Exact certificates for Cameron-Liebler line classes of PG(n,7) and PG(n,8), with
+    jpbald93/affine-two-intersection-q9-cl | Affine two-intersection sets and the q = 9 Cameron-Liebler line classes in PG(n,
+github_bd: total=0

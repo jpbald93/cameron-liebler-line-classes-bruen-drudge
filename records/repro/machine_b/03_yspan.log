@@ -1,0 +1,30 @@
+q=3: (a) ok  (b) ok  (c) min over m of the non-square sum = 32.0 >= (q+1)^2 = 16: ok  (d) rank 4 of 4: ok PASS
+q=5: (a) ok  (b) ok  (c) min over m of the non-square sum = 48.0 >= (q+1)^2 = 36: ok  (d) rank 6 of 6: ok PASS
+q=7: (a) ok  (b) ok  (c) min over m of the non-square sum = 128.0 >= (q+1)^2 = 64: ok  (d) rank 8 of 8: ok PASS
+q=9: (a) ok  (b) ok  (c) min over m of the non-square sum = 400.0 >= (q+1)^2 = 100: ok  (d) rank 10 of 10: ok PASS
+q=11: (a) ok  (b) ok  (c) min over m of the non-square sum = 435.4 >= (q+1)^2 = 144: ok  (d) rank 12 of 12: ok PASS
+q=13: (a) ok  (b) ok  (c) min over m of the non-square sum = 890.5 >= (q+1)^2 = 196: ok  (d) rank 14 of 14: ok PASS
+q=17: (a) ok  (b) ok  (c) min over m of the non-square sum = 1592.1 >= (q+1)^2 = 324: ok  (d) rank 18 of 18: ok PASS
+q=19: (a) ok  (b) ok  (c) min over m of the non-square sum = 2408.9 >= (q+1)^2 = 400: ok  (d) rank 20 of 20: ok PASS
+q=23: (a) ok  (b) ok  (c) min over m of the non-square sum = 4859.1 >= (q+1)^2 = 576: ok  (d) rank 24 of 24: ok PASS
+q=25: (a) ok  (b) ok  (c) min over m of the non-square sum = 6149.8 >= (q+1)^2 = 676: ok  (d) rank 26 of 26: ok PASS
+q=27: (a) ok  (b) ok  (c) min over m of the non-square sum = 6944.0 >= (q+1)^2 = 784: ok  (d) rank 28 of 28: ok PASS
+q=29: (a) ok  (b) ok  (c) min over m of the non-square sum = 8900.3 >= (q+1)^2 = 900: ok  (d) rank 30 of 30: ok PASS
+q=31: (a) ok  (b) ok  (c) min over m of the non-square sum = 11817.2 >= (q+1)^2 = 1024: ok  (d) rank 32 of 32: ok PASS
+q=37: (a) ok  (b) ok  (c) min over m of the non-square sum = 19408.8 >= (q+1)^2 = 1444: ok PASS
+q=41: (a) ok  (b) ok  (c) min over m of the non-square sum = 26366.7 >= (q+1)^2 = 1764: ok PASS
+q=43: (a) ok  (b) ok  (c) min over m of the non-square sum = 32478.4 >= (q+1)^2 = 1936: ok PASS
+q=47: (a) ok  (b) ok  (c) min over m of the non-square sum = 41472.0 >= (q+1)^2 = 2304: ok PASS
+q=49: (a) ok  (b) ok  (c) min over m of the non-square sum = 48400.9 >= (q+1)^2 = 2500: ok PASS
+q=53: (a) ok  (b) ok  (c) min over m of the non-square sum = 58273.4 >= (q+1)^2 = 2916: ok PASS
+q=59: (a) ok  (b) ok  (c) min over m of the non-square sum = 80100.2 >= (q+1)^2 = 3600: ok PASS
+q=61: (a) ok  (b) ok  (c) min over m of the non-square sum = 93596.5 >= (q+1)^2 = 3844: ok PASS
+q=67: (a) ok  (b) ok  (c) min over m of the non-square sum = 121472.5 >= (q+1)^2 = 4624: ok PASS
+q=71: (a) ok  (b) ok  (c) min over m of the non-square sum = 141993.5 >= (q+1)^2 = 5184: ok PASS
+q=73: (a) ok  (b) ok  (c) min over m of the non-square sum = 155984.5 >= (q+1)^2 = 5476: ok PASS
+q=79: (a) ok  (b) ok  (c) min over m of the non-square sum = 209924.3 >= (q+1)^2 = 6400: ok PASS
+q=81: (a) ok  (b) ok  (c) min over m of the non-square sum = 216457.6 >= (q+1)^2 = 6724: ok PASS
+q=83: (a) ok  (b) ok  (c) min over m of the non-square sum = 231377.2 >= (q+1)^2 = 7056: ok PASS
+q=89: (a) ok  (b) ok  (c) min over m of the non-square sum = 295879.2 >= (q+1)^2 = 8100: ok PASS
+q=97: (a) ok  (b) ok  (c) min over m of the non-square sum = 381553.6 >= (q+1)^2 = 9604: ok PASS
+q=101: (a) ok  (b) ok  (c) min over m of the non-square sum = 429108.2 >= (q+1)^2 = 10404: ok PASS

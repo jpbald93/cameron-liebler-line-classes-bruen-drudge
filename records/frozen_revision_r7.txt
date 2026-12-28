@@ -1,0 +1,6 @@
+revision: r7
+frozen_at: 2026-12-28T05:16:13Z
+PAPER.md sha256: 6c67107194fbed08a2d0dbf7f9926a6372c725cabd5af42d6601e6fe77e614b8
+paper.pdf sha256: 789c1ee829a820a20688ed6044d4b7d56623fc6249b8b375d384f2a301d055ef
+supplement cl-singer-bruen-drudge.zip sha256: 877c25d12280c99594912ddf7347948bed94b13b43efd7c5853493e9829375e5
+text: round-6 review edits applied; reconciliations updated for r7; 15 pp PDF; no Lean core

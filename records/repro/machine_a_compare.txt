@@ -1,0 +1,36 @@
+checksum summary: PASS ('sha 58 ok 0 failed')
+field tables: tables 56
+identities.log: PASS (q blocks 6, shipped lines 12, missing 0, extra 0)
+jlines.log: PASS (q blocks 7, shipped lines 7, missing 0, extra 0)
+yspan.log: PASS (q blocks 30, shipped lines 30, missing 0, extra 0)
+enum_symm_small.log: PASS (q blocks 7, shipped lines 28, missing 0, extra 0)
+enum_symm_19_23.log: PASS (q blocks 2, shipped lines 8, missing 0, extra 0)
+enum_symm_25_27.log: PASS (q blocks 3, shipped lines 9, missing 0, extra 0)
+enum_symm_29.log: PASS (q blocks 1, shipped lines 4, missing 0, extra 0)
+enum_symm_31.log: PASS (q blocks 1, shipped lines 4, missing 0, extra 0)
+enum_all.log: PASS (q blocks 6, shipped lines 24, missing 0, extra 0)
+enum_all_first_run.log: PASS (q blocks 6, shipped lines 21, missing 0, extra 0)
+enum_nomod.log: PASS (q blocks 5, shipped lines 20, missing 0, extra 0)
+parts_T_small.log: PASS (q blocks 4, shipped lines 12, missing 0, extra 0)
+parts_T_11_27.log: PASS (q blocks 7, shipped lines 21, missing 0, extra 0)
+parts_T_29.log: PASS (q blocks 1, shipped lines 3, missing 0, extra 0)
+parts_Y_small.log: PASS (q blocks 2, shipped lines 10, missing 0, extra 0)
+relaxed.log: PASS (q blocks 4, shipped lines 12, missing 0, extra 0)
+bd_check.log: PASS (q blocks 5, shipped lines 5, missing 0, extra 0)
+small.log: PASS (q blocks 2, shipped lines 8, missing 0, extra 0)
+sub17_q13.log: PASS (q blocks 1, shipped lines 5, missing 0, extra 0)
+sub5_q8.log: PASS (q blocks 1, shipped lines 7, missing 0, extra 0)
+full.log: PASS (missing 0, extra q blocks ['3', '7', '9'], added x lines INFEASIBLE True)
+
+xonly / heavy logs:
+  11_sub5_q8_x10.log: ok -> q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = max] | x=10: INFEASIBLE, 0 solutions (Xs)
+  11_sub5_q8_x20.log: ok -> q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = max] | x=20: UNFINISHED, 0 solutions (Xs)
+  11_sub5_q8_x25.log: ok -> q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = max] | x=25: UNFINISHED, 0 solutions (Xs)
+  11_sub5_q8_excl.log: ok -> q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = max] | x=5: excluded by the modular equality | q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = m
+  13_sub17_q13_x85_rho0.log: ok -> q=13 |H|=17 N=140: 1830 line patterns, x = multiple of 17 [k_0 = max] [only residue 0] | x=85: UNFINISHED, 0 solutions (Xs)
+  13_sub17_q13_x85_rho8_excl.log: ok -> q=13 |H|=17 N=140 x=85 rho=8: 1830 line patterns, 28 C0-invariant classes excluded: UNKNOWN (time, workers)
+  13_sub5_q7_x25_rho5_excl.log: ok -> q=7 |H|=5 N=80 x=25 rho=5: 570 line patterns, 16 C0-invariant classes excluded: INFEASIBLE (time, workers)
+  13_sub5_q8_x25_3000.log: ok -> q=8 |H|=5 N=117: 949 line patterns, x = multiple of 5 [k_0 = max] | x=25: UNFINISHED, 0 solutions (Xs)
+spanning: SPANNING_MATCH=1
+
+ALL_STAGES_PASS

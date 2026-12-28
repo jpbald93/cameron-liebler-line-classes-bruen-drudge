@@ -1,0 +1,4 @@
+q=25 |H|=313 N=52: 990 line patterns, x = multiple of 313  (setup 0s)  [k_0 = max]
+   x=313: OPTIMAL, 27 solutions (176s)
+      25 with (n: number of orbits) = {13: 2, 325: 25, 351: 25}
+      2 with (n: number of orbits) = {300: 25, 326: 25, 638: 2}

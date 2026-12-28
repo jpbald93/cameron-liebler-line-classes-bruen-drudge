@@ -1,0 +1,2 @@
+q=3: min over m != 0,(q+1)/2 of sum over non-squares = 32; values [32, 32]; Lemma 6.2 bound (q+1)^2 = 16
+q=5: min over m != 0,(q+1)/2 of sum over non-squares = 48; values [48, 144, 144, 48]; Lemma 6.2 bound (q+1)^2 = 36

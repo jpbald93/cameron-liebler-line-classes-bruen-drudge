@@ -1,0 +1,4 @@
+q=19 |H|=181 N=40: 582 line patterns, x = multiple of 181  (setup 0s)
+   x=181: OPTIMAL, 80 solutions (237s)
+      40 with (n: number of orbits) = {10: 2, 190: 19, 210: 19}
+      40 with (n: number of orbits) = {171: 19, 191: 19, 371: 2}

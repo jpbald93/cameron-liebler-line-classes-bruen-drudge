@@ -1,0 +1,4 @@
+q=23 |H|=265 N=48: 842 line patterns, x = multiple of 265  (setup 0s)  [k_0 = max]
+   x=265: OPTIMAL, 25 solutions (108s)
+      23 with (n: number of orbits) = {12: 2, 276: 23, 300: 23}
+      2 with (n: number of orbits) = {253: 23, 277: 23, 541: 2}

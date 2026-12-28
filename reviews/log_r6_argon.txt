@@ -1,0 +1,2 @@
+finishReason STOP
+chars 3062 in 21 s

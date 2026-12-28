@@ -1,0 +1,11 @@
+q=7 |H|=5 N=80: 570 line patterns, x = multiple of 5  (setup 0s)  [k_0 = max]
+   x=5: INFEASIBLE, 0 solutions (2s)
+   x=10: INFEASIBLE, 0 solutions (16s)
+   x=15: excluded by the modular equality
+   x=20: excluded by the modular equality
+   x=25: UNFINISHED, 2 solutions (600s)
+      1 with (n: number of orbits) = {4: 10, 28: 35, 36: 35}
+      1 with (n: number of orbits) = {21: 35, 29: 35, 53: 10}
+q=8 |H|=13 N=45: 365 line patterns, x = multiple of 13  (setup 0s)  [k_0 = max]
+   x=13: INFEASIBLE, 0 solutions (5s)
+   x=26: excluded by the modular equality

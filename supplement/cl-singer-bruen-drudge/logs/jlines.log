@@ -1,0 +1,7 @@
+q=3: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  (4) 16/16 classes, 6 direction sets: {'sum = q(1-[o in Y])': 8, 'sum = q[o in Y]': 8} PASS
+q=5: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  (4) 24/24 classes, 14 direction sets: {'sum = q(1-[o in Y])': 12, 'sum = q[o in Y]': 12} PASS
+q=7: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  (4) 32/32 classes, 26 direction sets: {'sum = q(1-[o in Y])': 16, 'sum = q[o in Y]': 16} PASS
+q=9: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  (4) 40/40 classes, 42 direction sets: {'sum = q(1-[o in Y])': 20, 'sum = q[o in Y]': 20} PASS
+q=11: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  (4) 48/48 classes, 62 direction sets: {'sum = q(1-[o in Y])': 24, 'sum = q[o in Y]': 24} PASS
+q=13: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  PASS
+q=17: (1) line 40/40  (2) rays 40/40  (3) no tangent quadric, opposite rays 40/40  PASS

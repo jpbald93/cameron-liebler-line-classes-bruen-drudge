@@ -1,0 +1,15 @@
+1. identities and line types, q = 3, 5, 7: PASS
+2. Lemma 4.2 and Lemma 6.1, q = 3, 5, 7: PASS
+3. Lemmas 6.2 and 6.3, q <= 25: PASS
+4. enumeration q=3: 16 classes
+4. enumeration q=5: 24 classes
+4. enumeration q=7: 32 classes
+5. relaxed system q=3: 5 normalised solutions
+5. relaxed system q=5: 7 normalised solutions
+6. formulas of the paper on the classes found, q = 3, 5: PASS
+7. superseded rank condition, q <= 61: same as the log (21 lines)
+QUICK CHECK: PASS
+
+real	0m14.463s
+user	0m15.340s
+sys	0m1.517s

@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fltSRaULYjK+YM/NCEJNFhxQv5k</id>
+  <title>arXiv Query: search_query=all:"Cameron-Liebler" AND all:quadric&amp;id_list=&amp;start=0&amp;max_results=50</title>
+  <updated>2026-12-28T02:50:17Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:%22Cameron-Liebler%22+AND+all:quadric&amp;start=0&amp;max_results=50&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2503.08260v1</id>
+    <title>Cameron-Liebler sets of generators in the Klein quadric $Q^+(5,q)$</title>
+    <updated>2025-03-11T10:24:51Z</updated>
+    <link href="https://arxiv.org/abs/2503.08260v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.08260v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We investigate Cameron-Liebler sets of planes in the Klein quadric $Q^+(5,q)$ in PG$(5,q)$. We prove that there are many examples of such Cameron-Liebler sets of planes in the Klein quadric. More specifically, we provide an incomplete list of examples of such Cameron-Liebler sets of planes. By doing so, we also provide some characteristic results regarding these sets in connection with the Klein quadric. These results contribute to an open conjecture posed in [21].</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-11T10:24:51Z</published>
+    <arxiv:comment>arXiv admin note: text overlap with arXiv:2310.14739</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Jozefien D'haeseleer</name>
+    </author>
+    <author>
+      <name>Jonathan Mannaert</name>
+    </author>
+    <author>
+      <name>Leo Storme</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.04130v1</id>
+    <title>On tight sets of hyperbolic quadrics</title>
+    <updated>2019-11-11T08:21:39Z</updated>
+    <link href="https://arxiv.org/abs/1911.04130v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.04130v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We prove that the parameter $x$ of a tight set $\mathcal{T}$ of a hyperbolic quadric $\mathsf{Q}^+(2n+1,q)$ of an odd rank $n+1$ satisfies ${x\choose 2}+w(w-x)\equiv 0\mod q+1$, where $w$ is the number of points of $\mathcal{T}$ in any generator of $\mathsf{Q}^+(2n+1,q)$. As this modular equation should have an integer solution in $w$ if such a $\mathcal{T}$ exists, this condition rules out roughly at least one half of all possible parameters $x$. It generalizes a previous result by the author and K. Metsch shown for tight sets of a hyperbolic quadric $\mathsf{Q}^+(5,q)$ (also known as Cameron-Liebler line classes in $\mathrm{PG}(3,q)$).</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-11T08:21:39Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Alexander L. Gavrilyuk</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1409.5634v1</id>
+    <title>A new family of tight sets in $\mathcal{Q}^{+}(5,q)$</title>
+    <updated>2014-09-19T12:53:43Z</updated>
+    <link href="https://arxiv.org/abs/1409.5634v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1409.5634v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we describe a new infinite family of $\frac{q^{2}-1}{2}$-tight sets in the hyperbolic quadrics $\mathcal{Q}^{+}(5,q)$, for $q \equiv 5 \mbox{ or } 9 \bmod{12}$. Under the Klein correspondence, these correspond to Cameron--Liebler line classes of ${\rm PG}(3,q)$ having parameter $\frac{q^{2}-1}{2}$. This is the second known infinite family of nontrivial Cameron--Liebler line classes, the first family having been described by Bruen and Drudge with parameter $\frac{q^{2}+1}{2}$ in ${\rm PG}(3,q)$ for all odd $q$.
+  The study of Cameron--Liebler line classes is closely related to the study of symmetric tactical decompositions of ${\rm PG}(3,q)$ (those having the same number of point classes as line classes). We show that our new examples occur as line classes in such a tactical decomposition when $q \equiv 9 \bmod 12$ (so $q = 3^{2e}$ for some positive integer $e$), providing an infinite family of counterexamples to a conjecture made by Cameron and Liebler in 1982; the nature of these decompositions allows us to also prove the existence of a set of type $\left(\frac{1}{2}(3^{2e}-3^{e}), \frac{1}{2}(3^{2e}+3^{e}) \right)$ in the affine plane ${\rm AG}(2,3^{2e})$ for all positive integers $e$. This proves a conjecture made by Rodgers in his PhD thesis.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2014-09-19T12:53:43Z</published>
+    <arxiv:comment>27 pages</arxiv:comment>
+    <arxiv:primary_category term="math.CO"/>
+    <arxiv:journal_ref>Des. Codes Cryptogr. 78, 655-678 (2016)</arxiv:journal_ref>
+    <author>
+      <name>Jan De Beule</name>
+    </author>
+    <author>
+      <name>Jeroen Demeyer</name>
+    </author>
+    <author>
+      <name>Klaus Metsch</name>
+    </author>
+    <author>
+      <name>Morgan Rodgers</name>
+    </author>
+    <arxiv:doi>10.1007/s10623-014-0023-9</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10623-014-0023-9" title="doi"/>
+  </entry>
+</feed>

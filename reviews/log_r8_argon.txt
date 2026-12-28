@@ -1,0 +1,2 @@
+finishReason STOP
+chars 2020 in 14 s

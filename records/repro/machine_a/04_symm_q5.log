@@ -1,0 +1,4 @@
+q=5 |H|=13 N=12: 50 line patterns, x = multiple of 13  (setup 0s)  [k_0 = max]
+   x=13: OPTIMAL, 7 solutions (1s)
+      5 with (n: number of orbits) = {3: 2, 15: 5, 21: 5}
+      2 with (n: number of orbits) = {10: 5, 16: 5, 28: 2}

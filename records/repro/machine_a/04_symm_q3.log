@@ -1,0 +1,4 @@
+q=3 |H|=5 N=8: 22 line patterns, x = multiple of 5  (setup 0s)  [k_0 = max]
+   x=5: OPTIMAL, 5 solutions (1s)
+      3 with (n: number of orbits) = {2: 2, 6: 3, 10: 3}
+      2 with (n: number of orbits) = {3: 3, 7: 3, 11: 2}

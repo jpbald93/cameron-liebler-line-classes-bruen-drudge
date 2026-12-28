@@ -1,0 +1,9 @@
+revision: r10
+frozen_at: 2026-12-28T21:13:14Z
+PAPER.md sha256: e404ae6e6fd8284c8a471bd29bdb60c0407622de57795720f01b70935be927b0
+paper.pdf sha256: 51a146b7653ed45a721fba610da33aae6dfa61f44afd04963edbaff7dae1ff38
+paper.tex sha256: 2b482f450af99f1eefddd02ab0ab90713bf69c8425ddec9c5392d7a30b703301
+lean commit: bf56c8ac2af7cd3719df75c95535323c49e001f3
+lean tree sha256 (BD/*.lean + BD.lean + Check.lean + gate.sh + tests/tamper.sh + Bridge): 319ef2a0a77e031328974f42452276d7c7f2afbbf9645141b670e64c52fc864e (Bridge.lean)
+supplement cl-singer-bruen-drudge.zip sha256: 877c25d12280c99594912ddf7347948bed94b13b43efd7c5853493e9829375e5
+text: Lean core v5 added (title, abstract sentence, section 9.6 Lean core with battery numbers, section 9.1, section 11 limits, canonical AI paragraph restored); GATE post-gate addendum; STATEMENT_SHEET Lean column; LAYER14 Lean audit; LAYER13 stage 6; LAYER15 row 18; namecheck Lean anchors; 18 pp PDF

@@ -1,0 +1,11 @@
+**Verdict: accept**
+The mathematical proofs, computational confirmations, verification records, and prior-art attributions are complete, accurate, and fully reconciled across the manuscript and all supplementary files.
+
+1. **F1 (informational) — (A) Mathematics.** Checked all numbered statements (Theorems 1.1, 1.2, Corollary 1.3, Theorem 1.4, Lemmas 3.1–3.2, 4.1–4.2, 5.1–5.4, 6.1–6.3, Remarks 6.4, 8.1, 8.4, Problems 8.2–8.3) and equations (1)–(5) line by line, including edge cases ($q=2, 3, 5, 9, 25$, odd squares, characteristic 3); no issue.
+2. **F2 (informational) — (B) Prose versus code.** Checked the descriptions in Section 7 against all shipped programs (`pgm.py`, `census.py`, `parts.py`, `relaxed.py`, `identities.py`, `structure_check.py`, `jlines.py`, `yspan.py`, `bd_check.py`, `excl.py`, `gftab.c`, `gf.py`, `gft.py`), the shipped logs, `NUMBERS.md`, and `SUPPLEMENT_ERRATA.md`; no issue.
+3. **F3 (informational) — (C) Verification record.** Checked Section 9 against `REPRO.md`, `NUMBERS.md`, `compare_logs.py`, `run_suite.sh`, `indep_bd.py`, `negctl.py`, `yspan_exact_small.py`, and their output logs; no issue.
+4. **F4 (informational) — (D) Numbers and internal statement apparatus.** Checked the inventory of 20 numbered statements, equations (1)–(5), sections 1–11, subsections 9.1–9.6, all internal cross-references, and all numerical figures against `STATEMENT_SHEET.md`, `LAYER13_BLIND.md`, `LAYER14.md`, and `NUMBERS.md`; no issue.
+5. **F5 (informational) — (E) Prior art and novelty.** Checked Section 1 and Section 10 against `GATE.md`, `SCOUT.md`, and `LAYER15_CLAIMS.md`; no issue.
+6. **F6 (informational) — (F) Consistency and presentation.** Checked abstract (237 words, no citations or section symbols), bibliography cross-references (all 19 items cited and resolved), notation, British spelling, and house-format conventions; no issue.
+7. **F7 (informational) — (G) Limits and interpretation gap.** Checked Section 9.6 and Section 11 for clear disclosures regarding the prose nature of the proofs, the absence of a Lean formalisation, uncertified CP-SAT runs, unsettled parameters, and unrefereed companion preprints; no issue.
+8. **F8 (informational) — (H) Other.** Checked for any remaining logical, mathematical, or referencing defects; no issue.

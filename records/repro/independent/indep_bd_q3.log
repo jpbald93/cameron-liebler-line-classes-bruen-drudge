@@ -1,0 +1,9 @@
+q=3 (p=3 k=1) field poly (deg 4, last irreducible): lower=[2, 2, 2, 1], generator 3
+  points M=40, lines=130, C0 orbits: 8 point orbits, 26 line orbits; line-orbit types: {'T': 16, 'Y': 10}; distinct patterns: 22 {'T': 16, 'Y': 6}
+  rank(A)=8 (expected 8), dim ker(A)=18
+  0/1 solutions found: 18
+   count 1: x=0, n_P distribution {0: 8}
+   count 1: x=10, n_P distribution {13: 8}
+   count 8: x=5, n_P distribution {2: 2, 6: 3, 10: 3}
+   count 8: x=5, n_P distribution {3: 3, 7: 3, 11: 2}
+   parameters: {'0': 1, '5': 16, '10': 1}
