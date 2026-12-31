@@ -32,7 +32,7 @@ REFRAME; Lean core `lean/` pinned at commit `bf56c8ac2af7cd3719df75c95535323c49e
   of the Lean core) and claim-by-claim table from the gate, with final-text reconciliations.
 * `REVIEW_TRIAGE.md`, `reviews/` — four automated reviewer families (three vendor families),
   all with the same full remit, dispatched concurrently on frozen revisions r1–r11; reports,
-  prompts, logs and the disposition of every finding.
+  logs and the disposition of every finding.
 * `SUPPLEMENT_ERRATA.md` — corrections and notes on the author's verbatim supplement.
 * `supplement/` — the author's zip as received (sha256 `877c25d1…`), its PDF, and an unpacked copy.
 * `scripts/` — the house format checker and build script, and the gate checker.

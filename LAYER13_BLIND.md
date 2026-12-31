@@ -12,7 +12,7 @@ No Lean names exist in the blind text (as it was before the round-10 Lean addend
 Blind writer: `gemini-4-argon` (one of the layer-12 reviewer families; the assistant that wrote the paper is the author's own manuscript tool),
 given only the blind text with the instruction to restate each numbered statement as a
 self-contained LaTeX proposition with all hypotheses and quantifiers explicit, to add no
-results and no proofs, and to list ambiguities. Prompt `layer13/prompt_blind_argon.txt`;
+results and no proofs, and to list ambiguities. Blind brief not archived;
 raw answer `layer13/BLIND_RESTATEMENT_ARGON.raw.md` (21,639 chars, 108 s,
 2026-12-28T03:14:42–03:16:31Z, no other source or tool). It produced 20 numbered
 `proposition[Label]` restatements (every bold label of the text) and restatements of
@@ -94,7 +94,7 @@ paper).
 
 ## Stage 6 — blind Lean restatement of the formalised statements (Lean core v5, round 10)
 
-Input: `layer13/blind_statements_lean_small.txt` (19 KB, built by `../tools/blind_md.py` from the r10 text and cut to §§1–6 definitions and statements, proofs removed; leak check: no Lean name, pin or file name). Prompt `layer13/prompt_blind_lean_argon.txt`: write Lean 4 statements `blind_1`–`blind_12` (Theorem 1.1 for `C₀`, Theorem 1.2 for `C₀`, Theorem 1.4, Lemmas 4.1, 4.2, 5.1–5.4, 6.1–6.3) with `Blind…` definitions, bodies `sorry`. Writer: `claude-fable-5-2` (one of the reviewing families; read only the text); raw reply `layer13/BLIND_LEAN_FABLE.raw.md` (20,463 chars; a first run, effort medium, hit the output limit in the definitions and was discarded: `BLIND_LEAN_FABLE_truncated.raw.md`). The file is a statement draft only and was not type-checked.
+Input: `layer13/blind_statements_lean_small.txt` (19 KB, built by `../tools/blind_md.py` from the r10 text and cut to §§1–6 definitions and statements, proofs removed; leak check: no Lean name, pin or file name). The blind brief (not archived) asked for Lean 4 statements `blind_1`–`blind_12` (Theorem 1.1 for `C₀`, Theorem 1.2 for `C₀`, Theorem 1.4, Lemmas 4.1, 4.2, 5.1–5.4, 6.1–6.3) with `Blind…` definitions, bodies `sorry`. Writer: `claude-fable-5-2` (one of the reviewing families; read only the text); raw reply `layer13/BLIND_LEAN_FABLE.raw.md` (20,463 chars; a first run, effort medium, hit the output limit in the definitions and was discarded: `BLIND_LEAN_FABLE_truncated.raw.md`). The file is a statement draft only and was not type-checked.
 
 Pairing and comparison (by inspection against `lean/BD/`, commit `bf56c8ac…`; no compiled comparison file):
 

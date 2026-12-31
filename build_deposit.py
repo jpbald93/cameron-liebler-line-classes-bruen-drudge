@@ -1,6 +1,20 @@
 #!/usr/bin/env python3
 """Build PaperBruenDrudge-deposit from AFM/PaperBruenDrudge (with the Lean core lean/)."""
 import os, shutil, hashlib, zipfile, re
+# The public reviews folder carries referee reports, logs and triage only; reviewer briefs never ship.
+import re as _re
+_BRIEF_RE = _re.compile(r'^(prompt[^/]*\.(txt|sha256)|blind_prompt\.txt|PROMPT7B_OVERLAP\.txt|build_prompt[^/]*\.py|reviews_build_prompt[^/]*\.py|BRIEF\.txt)$')
+def _is_review_brief(fn): return bool(_BRIEF_RE.match(fn))
+def _write_review_note(dst):
+    os.makedirs(dst, exist_ok=True)
+    p = os.path.join(dst, 'README.md')
+    if not os.path.exists(p):
+        open(p, 'w', encoding='utf-8').write(
+            "# Reviews\n\n"
+            "The review of this paper was commissioned: the author provided the paper, and an independent referee review was commissioned for it.\n\n"
+            "The referee reports from the review families are included in this folder, with the dispatch logs and timing records. "
+            "The disposition of every finding is in `REVIEW_TRIAGE.md` at the repository root.\n\n"
+            "The reviewer briefs are not archived in this repository.\n")
 
 ROOT = '/home/work/.genteam/agents/agent_r7dvtqfv8ctz'
 SRC = os.path.join(ROOT, 'AFM/PaperBruenDrudge')
@@ -25,6 +39,7 @@ def copytree(src, dst, skip=('__pycache__', '.git', 'out_25_types45_fresh.txt'),
         t = os.path.join(dst, rel) if rel != '.' else dst
         os.makedirs(t, exist_ok=True)
         for fn in files:
+            if _is_review_brief(fn): continue
             if fn in skip or fn.endswith(skip_ext): continue
             if fn == 'gftab' or fn.endswith('.bin'): continue
             shutil.copy2(os.path.join(root, fn), os.path.join(t, fn))
@@ -33,6 +48,7 @@ copytree(os.path.join(SRC, 'scripts'), os.path.join(D, 'scripts'))
 if os.path.exists(os.path.join(SRC, 'lean')):
     copytree(os.path.join(SRC, 'lean'), os.path.join(D, 'lean'))
 copytree(os.path.join(SRC, 'reviews'), os.path.join(D, 'reviews'))
+_write_review_note(os.path.join(D, 'reviews'))
 copytree(os.path.join(SRC, 'layer13'), os.path.join(D, 'layer13'))
 copytree(os.path.join(SRC, 'records'), os.path.join(D, 'records'))
 if os.path.exists(os.path.join(SRC, 'scout_raw')):
